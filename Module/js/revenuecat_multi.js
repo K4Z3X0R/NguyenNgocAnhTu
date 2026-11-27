@@ -866,6 +866,10 @@ var entTemplate = {
 
 // ===== Subscriber-level fields (CRITICAL for Locket Gold) ===== //
 
+if (!obj.subscriber || typeof obj.subscriber !== "object" || Array.isArray(obj.subscriber)) {
+  obj.subscriber = {};
+}
+
 // management_url ở subscriber level (đúng theo RC API spec)
 if (!obj.subscriber.management_url) {
   obj.subscriber.management_url = MGMT_URL;
@@ -890,6 +894,7 @@ obj.subscriber.request_date_ms = REQUEST_DATE_MS;
 obj.subscriber.subscriptions = obj.subscriber.subscriptions || {};
 obj.subscriber.entitlements = obj.subscriber.entitlements || {};
 obj.subscriber.non_subscriptions = obj.subscriber.non_subscriptions || {};
+obj.subscriber.subscriber_attributes = obj.subscriber.subscriber_attributes || {};
 
 // ===== Clean up any expired entitlements that could conflict ===== //
 // Đối với Locket Gold: Xóa các entitlement hết hạn không phải Gold để tránh xung đột

@@ -1034,9 +1034,6 @@ mitm:
   - "api.remini.ai"
   - "api.bazaart.me"
   - "firebaseremoteconfig.googleapis.com"
-  - "api.locketcamera.com"
-  - "*.locketcamera.com"
-  - "us-central1-locket-4252a.cloudfunctions.net"
   - "api.rophim1.vip"
   - "rophimapi.net"
 
@@ -1044,7 +1041,6 @@ force-http-engine:
   - "api.revenuecat.com:443"
   - "api.rc-backup.com:443"
   - "firebaseremoteconfig.googleapis.com:443"
-  - "api.locketcamera.com:443"
 
 http:
   url-rewrite:
@@ -1343,18 +1339,6 @@ scriptings:
   - http-response:
       name: locket-30s
       match: ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/.*
-      script-provider: locket-30s
-      require-body: true
-      timeout: 60
-  - http-request:
-      name: locket-ai-req
-      match: ^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/(generateFilteredImage|photoboothMoment|photobooth|changeProfileInfo)
-      script-provider: locket-30s
-      require-body: true
-      timeout: 60
-  - http-response:
-      name: locket-ai-resp
-      match: ^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/(generateFilteredImage|(users?|profiles?)\/.+|getUser.*|moments.*|getMoments.*|getFeed.*|getHistorical.*|activity.*)
       script-provider: locket-30s
       require-body: true
       timeout: 60

@@ -12,17 +12,11 @@
 # === Shadowrocket / Surge: Giảm trễ push notification & tránh lỗi hệ thống ===
 bypass-system = true
 
-# === HỆ THỐNG DNS MÃ HÓA CHẶN QUẢNG CÁO ĐỈNH CAO (DoH AdGuard + ControlD) ===
-dns-server = https://dns.adguard-dns.com/dns-query
-fallback-dns-server = https://freedns.controld.com/p2
-hijack-dns = *:53
-private-ip-answer = true
-icmp-auto-reply = true
 udp-policy-not-supported-behaviour = REJECT
 always-real-ip = *.srv.nintendo.net, *.stun.playstation.net, xbox.*.microsoft.com, *.xboxlive.com, *.turn.apple.com, *.stun.services.mozilla.com
 skip-proxy = %APPEND% 127.0.0.1, 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, 100.64.0.0/10, 17.0.0.0/8, localhost, *.local, *.lan, captive.apple.com, detectportal.firefox.com, connectivitycheck.gstatic.com, clients3.google.com, www.msftconnecttest.com, www.msftncsi.com
 tun-excluded-routes = %APPEND% 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, 255.255.255.255/32, 239.255.255.250/32
-force-http-engine-hosts = %APPEND% api.revenuecat.com:443, api.rc-backup.com:443, buy.itunes.apple.com:443, api.intsig.net:443, api-cs.intsig.net:443, vsco.co:443, h5.xiuxiu.meitu.com:443, api.xiuxiu.meitu.com:443, api-sub.meitu.com:443, user-snow-api.snow.me:443, api.mr.pixocial.com:443, newbeee-api.beautyplus.com:443, premium-api.truecaller.com:443, lapi.photomath.net:443, us-central1-alight-creative.cloudfunctions.net:443, api-account.kinemasters.com:443, www.xmind.app:443, www.xmind.net:443, www.xmind.cn:443, api.funimate.com:443, api.busuu.com:443, app.algoriddim.com:443, api.prod.headspace.com:443, api.picsart.com:443, lcs-mobile-cops.adobe.io:443, mb3admin.com:443, api-mobile.soundcloud.com:443, account.wps.com:443, account.wps.cn:443, v1.darkroom.co:443, server.yoyiapp.com:443, api.calm.com:443, com.zijayrate.analogcam:443, api.elsaspeak.com:443, api.photoroom.com:443, api.remini.ai:443, api.bazaart.me:443, *.oracle.bendingspoonsapps.com:443, license.pdfexpert.com:443, app.bilibili.com:443, api.flexibits.com:443, youtubei.googleapis.com:443, www.youtube.com:443, s.youtube.com:443, spclient.wg.spotify.com:443, *-spclient.spotify.com:443, gads.current.spotify.com:443, api.spotify.com:443, firebaseremoteconfig.googleapis.com:443, firebaseremoteconfigrealtime.googleapis.com:443, us-central1-locket-4252a.cloudfunctions.net:443, api.locketcamera.com:443, *.locketcamera.com:443, sub.store:443
+force-http-engine-hosts = %APPEND% api.revenuecat.com:443, api.rc-backup.com:443, buy.itunes.apple.com:443, api.intsig.net:443, api-cs.intsig.net:443, vsco.co:443, h5.xiuxiu.meitu.com:443, api.xiuxiu.meitu.com:443, api-sub.meitu.com:443, user-snow-api.snow.me:443, api.mr.pixocial.com:443, newbeee-api.beautyplus.com:443, premium-api.truecaller.com:443, lapi.photomath.net:443, us-central1-alight-creative.cloudfunctions.net:443, api-account.kinemasters.com:443, www.xmind.app:443, www.xmind.net:443, www.xmind.cn:443, api.funimate.com:443, api.busuu.com:443, app.algoriddim.com:443, api.prod.headspace.com:443, api.picsart.com:443, lcs-mobile-cops.adobe.io:443, mb3admin.com:443, api-mobile.soundcloud.com:443, account.wps.com:443, account.wps.cn:443, v1.darkroom.co:443, server.yoyiapp.com:443, api.calm.com:443, com.zijayrate.analogcam:443, api.elsaspeak.com:443, api.photoroom.com:443, api.remini.ai:443, api.bazaart.me:443, *.oracle.bendingspoonsapps.com:443, license.pdfexpert.com:443, app.bilibili.com:443, api.flexibits.com:443, youtubei.googleapis.com:443, www.youtube.com:443, s.youtube.com:443, spclient.wg.spotify.com:443, *-spclient.spotify.com:443, gads.current.spotify.com:443, api.spotify.com:443, firebaseremoteconfig.googleapis.com:443, firebaseremoteconfigrealtime.googleapis.com:443, sub.store:443
 
 [Rule]
 # === SPOTIFY DIRECT DOMAINS (PERFECT PLAYBACK - NO AUDIO DROP) ===
@@ -51,9 +45,6 @@ AND,((DOMAIN,youtubei.googleapis.com), (PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,www.youtube.com), (PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,firebaseremoteconfig.googleapis.com), (PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,firebaseremoteconfigrealtime.googleapis.com), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,us-central1-locket-4252a.cloudfunctions.net), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,api.locketcamera.com), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN-SUFFIX,locketcamera.com), (PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,api.revenuecat.com), (PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,api.rc-backup.com), (PROTOCOL,UDP)),REJECT
 AND,((DOMAIN-KEYWORD,spotify), (PROTOCOL,UDP)),REJECT
@@ -160,14 +151,6 @@ FINAL,DIRECT
 ^https?:\/\/firebaseremoteconfigrealtime\.googleapis\.com\/.+ header-del x-goog-if-none-match
 ^https?:\/\/firebaseremoteconfigrealtime\.googleapis\.com\/.+ header-del X-Goog-If-None-Match
 # === LOCKET CAMERA API & CLOUD FUNCTIONS CACHE-BUST (GIỮ PROFILE GOLD & BADGE KHÔNG BỊ 304) ===
-^https?:\/\/(api|.*)\.locketcamera\.com\/.+ header-del If-None-Match
-^https?:\/\/(api|.*)\.locketcamera\.com\/.+ header-del if-none-match
-^https?:\/\/(api|.*)\.locketcamera\.com\/.+ header-del If-Modified-Since
-^https?:\/\/(api|.*)\.locketcamera\.com\/.+ header-del if-modified-since
-^https?:\/\/us-central1-locket-4252a\.cloudfunctions\.net\/.+ header-del If-None-Match
-^https?:\/\/us-central1-locket-4252a\.cloudfunctions\.net\/.+ header-del if-none-match
-^https?:\/\/us-central1-locket-4252a\.cloudfunctions\.net\/.+ header-del x-goog-if-none-match
-^https?:\/\/us-central1-locket-4252a\.cloudfunctions\.net\/.+ header-del X-Goog-If-None-Match
 # === REVENUECAT REMOVE ETAG (APPLIES TO LOCKET + 70+ REVENUECAT APPS) ===
 ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del X-RevenueCat-ETag
 ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del x-revenuecat-etag
@@ -249,9 +232,6 @@ Locket_30s = type=http-response, pattern=^https?:\/\/firebaseremoteconfig\.googl
 # 💛 Locket Gold — Realtime Remote Config Listener
 Locket_Realtime = type=http-response, pattern=^https?:\/\/firebaseremoteconfigrealtime\.googleapis\.com\/.*, script-path=https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Module/js/Locket_30s.js?v=3.2.6, requires-body=1, max-size=-1, timeout=60
 
-# 💛 Locket Gold — Photobooth 4-Shot, AI Filter & Profile Badge Request/Response Unlock (Triệt tiêu lỗi 422, gỡ paywall 402 & hiện Gold Badge)
-Locket_AI_Req = type=http-request, pattern=^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/(generateFilteredImage|photoboothMoment|photobooth|changeProfileInfo), script-path=https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Module/js/Locket_30s.js?v=3.2.6, requires-body=1, max-size=-1, timeout=60
-Locket_AI_Resp = type=http-response, pattern=^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/(generateFilteredImage|(users?|profiles?)\/.+|getUser.*|moments.*|getMoments.*|getFeed.*|getHistorical.*|activity.*), script-path=https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Module/js/Locket_30s.js?v=3.2.6, requires-body=1, max-size=-1, timeout=60
 
 # 📺 YouTube Premium — Full Response Handler (Chặn QC 100% + Nghe nhạc nền + PiP + Phụ đề Tiếng Việt)
 YouTube_Premium = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch), requires-body=1, max-size=-1, binary-body-mode=1, timeout=30, script-path=https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Module/js/youtube.response.js?v=3.2.6, argument={"lyricLang":"vi","captionLang":"vi","blockUpload":false,"blockImmersive":false,"blockShorts":false,"debug":false}
@@ -472,4 +452,4 @@ Sub-Store Sync = type=cron, cronexp=0 0 * * *, timeout=120, script-path=https://
 
 [MITM]
 enable = true
-hostname = %APPEND% api.revenuecat.com, api.rc-backup.com, buy.itunes.apple.com, api.intsig.net, api-cs.intsig.net, *.intsig.net, vsco.co, h5.xiuxiu.meitu.com, api.xiuxiu.meitu.com, api-sub.meitu.com, user-snow-api.snow.me, api.mr.pixocial.com, newbeee-api.beautyplus.com, *.truecaller.com, premium-*.truecaller.com, lapi.photomath.net, us-central1-alight-creative.cloudfunctions.net, api-account.kinemasters.com, www.xmind.app, www.xmind.net, www.xmind.cn, api.funimate.com, api.busuu.com, app.algoriddim.com, api.prod.headspace.com, api.picsart.com, api.picsart.cn, api.meiease.com, api.meiease.cn, lcs-mobile-cops.adobe.io, mb3admin.com, api-mobile.soundcloud.com, account.wps.com, account.wps.cn, *.account.wps.com, v1.darkroom.co, server.yoyiapp.com, api.calm.com, com.zijayrate.analogcam, api.elsaspeak.com, api.photoroom.com, api.remini.ai, api.bazaart.me, *.oracle.bendingspoonsapps.com, license.pdfexpert.com, app.bilibili.com, api.flexibits.com, ssl-api.itranslateapp.com, payment-api.lingvist.com, accounts.agenda.com, service.ilovepdf.com, api.mondlylanguages.com, api.memrise.com, api.alohaprofile.com, pre.dailyyoga.com, app-subscription-proxy.accuweather.com, api-production.endel.io, flomoapp.com, backend.getdrafts.com, api.gotokeep.com, payments.invideo.io, restore-access.indream.app, photos.adobe.io, user-kaji-api.b612kaji.com, ars.alar.my, subscription.grammarly.com, notability.com, pro.smallpdf.com, billing.peakcloud.org, api.polaxiong.com, premium-api.myfitnesspal.com, apic.musixmatch.com, mid.zineapi.com, apimboom2.globaldelight.net, *.googlevideo.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com, spclient.wg.spotify.com, *-spclient.spotify.com, gads.current.spotify.com, api.spotify.com, api.duolingo.com, ios-api-cdn.duolingo.com, api.mycake.me, quizlet.com, api.craft.do, api.sortedapp.com, dayone.app, firebaseremoteconfig.googleapis.com, firebaseremoteconfigrealtime.googleapis.com, us-central1-locket-4252a.cloudfunctions.net, api.locketcamera.com, pool.elsanow.io, mobile-api.adguard.org, *.grammarly.com, api.rophim1.vip, rophimapi.net, sub.store
+hostname = %APPEND% api.revenuecat.com, api.rc-backup.com, buy.itunes.apple.com, api.intsig.net, api-cs.intsig.net, *.intsig.net, vsco.co, h5.xiuxiu.meitu.com, api.xiuxiu.meitu.com, api-sub.meitu.com, user-snow-api.snow.me, api.mr.pixocial.com, newbeee-api.beautyplus.com, *.truecaller.com, premium-*.truecaller.com, lapi.photomath.net, us-central1-alight-creative.cloudfunctions.net, api-account.kinemasters.com, www.xmind.app, www.xmind.net, www.xmind.cn, api.funimate.com, api.busuu.com, app.algoriddim.com, api.prod.headspace.com, api.picsart.com, api.picsart.cn, api.meiease.com, api.meiease.cn, lcs-mobile-cops.adobe.io, mb3admin.com, api-mobile.soundcloud.com, account.wps.com, account.wps.cn, *.account.wps.com, v1.darkroom.co, server.yoyiapp.com, api.calm.com, com.zijayrate.analogcam, api.elsaspeak.com, api.photoroom.com, api.remini.ai, api.bazaart.me, *.oracle.bendingspoonsapps.com, license.pdfexpert.com, app.bilibili.com, api.flexibits.com, ssl-api.itranslateapp.com, payment-api.lingvist.com, accounts.agenda.com, service.ilovepdf.com, api.mondlylanguages.com, api.memrise.com, api.alohaprofile.com, pre.dailyyoga.com, app-subscription-proxy.accuweather.com, api-production.endel.io, flomoapp.com, backend.getdrafts.com, api.gotokeep.com, payments.invideo.io, restore-access.indream.app, photos.adobe.io, user-kaji-api.b612kaji.com, ars.alar.my, subscription.grammarly.com, notability.com, pro.smallpdf.com, billing.peakcloud.org, api.polaxiong.com, premium-api.myfitnesspal.com, apic.musixmatch.com, mid.zineapi.com, apimboom2.globaldelight.net, *.googlevideo.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com, spclient.wg.spotify.com, *-spclient.spotify.com, gads.current.spotify.com, api.spotify.com, api.duolingo.com, ios-api-cdn.duolingo.com, api.mycake.me, quizlet.com, api.craft.do, api.sortedapp.com, dayone.app, firebaseremoteconfig.googleapis.com, firebaseremoteconfigrealtime.googleapis.com, pool.elsanow.io, mobile-api.adguard.org, *.grammarly.com, api.rophim1.vip, rophimapi.net, sub.store

@@ -29,6 +29,7 @@ tmp/
 .idea/
 *.sublime-project
 *.sublime-workspace
+.agent/
 
 # Private deployment credentials must stay outside the public tree.
 *.key
