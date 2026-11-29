@@ -10,12 +10,16 @@ import dns.flags
 import dns.message
 import dns.rcode
 import dns.rdatatype
+from aiohttp import ClientError, ClientSession, ClientTimeout, DummyCookieJar, TCPConnector
 
 
 class DNSRelay:
     def __init__(self, servers=("1.1.1.1", "8.8.8.8"), capacity=4096,
-                 byte_capacity=8 * 1024 * 1024, pending_capacity=128):
+                 byte_capacity=8 * 1024 * 1024, pending_capacity=128,
+                 doh_servers=("https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query")):
         self.servers = servers
+        self.doh_servers = tuple(doh_servers)
+        self.doh_session = None
         self.capacity = capacity
         self.byte_capacity = byte_capacity
         self.pending_capacity = min(capacity, pending_capacity)
@@ -74,9 +78,47 @@ class DNSRelay:
                 return response
             except (OSError, EOFError, dns.exception.DNSException):
                 continue
+        # Literal-IP HTTPS avoids a bootstrap DNS dependency during an outage.
+        # Public IP certificate identities are still verified, with no cookies,
+        # redirects, inherited request headers or environment proxy settings.
+        for endpoint in self.doh_servers:
+            try:
+                response = await self.exchange_https(query, endpoint)
+                if not query.is_response(response):
+                    continue
+                if response.flags & dns.flags.TC:
+                    continue
+                if response.rcode() in (dns.rcode.SERVFAIL, dns.rcode.REFUSED):
+                    continue
+                return response
+            except (OSError, EOFError, ValueError, ClientError, dns.exception.DNSException):
+                continue
         response = dns.message.make_response(query)
         response.set_rcode(dns.rcode.SERVFAIL)
         return response
+
+    async def exchange_https(self, query, endpoint):
+        if self.doh_session is None or self.doh_session.closed:
+            self.doh_session = ClientSession(
+                connector=TCPConnector(ssl=True, limit=8, limit_per_host=8),
+                cookie_jar=DummyCookieJar(), timeout=ClientTimeout(total=2.0),
+                trust_env=False,
+            )
+        async with self.doh_session.post(
+            endpoint, data=query.to_wire(), allow_redirects=False,
+            headers={"Content-Type": "application/dns-message", "Accept": "application/dns-message"},
+        ) as result:
+            if result.status != 200 or result.content_type != 'application/dns-message':
+                raise ValueError('Invalid DoH response')
+            data = bytearray()
+            async for chunk in result.content.iter_chunked(8192):
+                if len(data) + len(chunk) > 65535:
+                    raise ValueError('DoH response exceeds DNS wire limit')
+                data.extend(chunk)
+            response = dns.message.from_wire(bytes(data))
+            if not query.is_response(response):
+                raise ValueError('DoH response does not match query')
+            return response
 
     async def fill(self, key, query):
         response = await self.exchange(query)
@@ -137,3 +179,6 @@ class DNSRelay:
         for task in tasks:
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
+        if self.doh_session is not None and not self.doh_session.closed:
+            await self.doh_session.close()
+
