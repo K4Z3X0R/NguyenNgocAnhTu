@@ -7,13 +7,18 @@ and rendering handlers. It is not a complete standalone DNS server.
 From the repository root:
 
 ```sh
-python -m pip install 'dnspython>=2.6,<3'
+python -m pip install 'dnspython==2.8.0' 'aiohttp==3.13.3'
 PYTHONPATH=dns python -m unittest discover -s dns/tests -v
 ```
 
+The TLS rejection regression also requires the `openssl` command (available in
+the Ubuntu GitHub Actions runner).
+
 The tests use synthetic DNS answers and do not query accounts or production
 traffic. The relay uses two public upstream IPs by default, with bounded
-UDP/TCP attempts. DNSSEC records are preserved and cache lifetimes are bounded by
+UDP/TCP attempts. If both fail, it tries verified literal-IP HTTPS endpoints as a
+last resort. The HTTPS pool is capped at eight connections and each request has a
+two-second timeout. See [DNS_HTTPS_FALLBACK.md](DNS_HTTPS_FALLBACK.md). DNSSEC records are preserved and cache lifetimes are bounded by
 observed signature metadata; signature cryptography is not validated here.
 
 The signed mobileconfig at the repository root is the canonical web artifact.
