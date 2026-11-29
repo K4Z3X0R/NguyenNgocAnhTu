@@ -1,5 +1,105 @@
-undefined
+# November 2026 DNS integration release
 
-## CloudFunctions transport error behavior
+This release records the reviewed changes that are actually compatible with the
+Singapore DoH service at `nguyenngocanhtu.duckdns.org`. The review covered the
+workspace corpus, six supplied mobileconfig files, the supplied `g.txt` checklist,
+the pinned GitHub export of `K4Z3X0R/NguyenNgocAnhTu`, and a dated public-repository
+search. Source files were treated as untrusted data and were not executed.
 
-The deployed transport patch also removes a false-success path: when the upstream CloudFunctions connection fails, the gateway returns a sanitized `502 UNAVAILABLE` response with `Cache-Control: no-store` instead of a fabricated HTTP 200 result. A real upstream application response (including 403) is preserved unchanged. The staged suite now passes 102 tests, including two regressions for this boundary, followed by transactional deployment, loopback smoke, and public smoke. The backend digests are recorded in the deployment evidence; the canonical profile hash remains unchanged.
+## Published artifact
+
+- Profile: [`LocketGold_AnhTu_Ultra_VIP.mobileconfig`](../LocketGold_AnhTu_Ultra_VIP.mobileconfig)
+- Endpoint: `https://nguyenngocanhtu.duckdns.org/dns-query`
+- Download: `https://nguyenngocanhtu.duckdns.org/LocketGold_AnhTu_Ultra_VIP.mobileconfig`
+- SHA-256: `5a460cc628c0009960dd6afdf904bb1bd50ef8c5891b913e9161979e5c65e9a2`
+- Size: 9,873 bytes
+- Payloads: one `com.apple.dnsSettings.managed` payload and the service CA used by
+  the existing deployment. No MDM, account, receipt, or entitlement payload was
+  added.
+
+## Integrated and tested
+
+- RFC 8484 GET/POST parsing with strict media type, base64, class, and 65,535-byte
+  wire limits, including chunked and compressed request limits.
+- Bounded TTL/byte cache and request coalescing with a separate in-flight limit;
+  cache entries age their TTLs and oversized replies are never retained.
+- Signed-answer retention is capped by each observed RRSIG expiration and original
+  TTL. Cache hits recheck wall-clock expiry and cannot advertise a longer TTL than
+  the remaining entry/signature lifetime. Five targeted regressions reproduce the
+  old retention error and verify expiry, clock jumps and TTL bounds. This is cache
+  hygiene, not DNSSEC cryptographic validation.
+- Synthetic ad NXDOMAIN responses with SOA negative-cache semantics and exact
+  Locket/Spotify/YouTube routing boundaries.
+- Regional Spotify `spclient` recognition while preserving genuine dealer, login,
+  CDN, and non-API answers; compressed upstream request normalization and safe
+  retry only for read-like metadata requests.
+- Bounded image/AI response sizes, bounded photobooth sessions, queue admission,
+  cancellation deadlines, EXIF-aware rendering, and failure responses that never
+  save a blank successful card.
+- Firebase catalog validation and the two distinct festive catalog additions that
+  have both mocked dispatch checks and real synthetic-image checks.
+- TLS verification for normal upstreams, exact storage-authority allowlisting,
+  path-containment checks, public-status privacy reduction, dedicated service-user
+  isolation, and canonical CMS/profile verification.
+
+## Reviewed but not imported
+
+- Foreign Root CAs, private keys, subscriber databases, bearer tokens, receipt or
+  entitlement mutations, MITM unlock scripts, and account/payment bots.
+- Android LSPosed/Hermes hooks and desktop app-backup patchers; they cannot run in
+  an iOS DNS profile or the Ubuntu resolver.
+- Broad Spotify/Akamai parent interception, certificate-revocation blocking, and
+  unverified “Premium” or ad-free claims.
+- Cloudflare Workers TCP/AI demo code: useful framing ideas, but it is an
+  authoritative TCP service with a different deployment model and is not enabled
+  on the current DoH endpoint.
+- Blocky's full DNSSEC validation and DNS64 pipeline: the current service does not
+  perform DNSSEC validation. Only the independently implemented signed-answer cache
+  lifetime guard was integrated after reproducing the defect.
+
+## Verification scope
+
+The final VPS-runtime suite passed 102 tests, including five signed-cache
+cases, six DoH freshness/EDNS cases, and two CloudFunctions transport cases. The browser DNS-wire/device suite passed 15 tests. Four profile regressions
+also passed independently. The release was checked with profile/CMS parsing,
+local staged backend smoke tests, public HTTPS/DoH probes, route and MIME checks,
+and byte-equality checks across the canonical, `dist`, deployment, and web copies.
+The remaining evidence limits are physical iPhone installation/playback feedback,
+visual acceptance of every individual generated filter, and full semantic recovery
+of every malformed or vendor source in the reference corpus.
+
+The public GitHub repository is source material and a release mirror only. It is
+not an authorization to copy private keys or to claim that a DNS profile grants
+third-party subscriptions.
+
+## Upstream review evidence
+
+- `0xERR0R/blocky` November 27 commit
+  `55c102f2058628ffdcd0b315b65e740a628d2326` and
+  `resolver/caching_resolver.go`: signed TTL aging and cache-lifetime review.
+- `AdguardTeam/dnsproxy/proxy/cache.go` blob
+  `6ad78ac0d6b07e3df1a6e9f094f845b41f116e8a`: byte-bounded cache review.
+- `southpolesteve/workers-dns-tcp` November 20 head
+  `9a5f9002079e3418eb77f9a02395ecc9d028a8a0`: MIT-licensed TCP framing and
+  DNS wire/EDNS review. Two source files analyzed inertly by REA: 1,435 AST nodes,
+  zero parse failures; 504 semantic unknowns remain. No Workers code deployed.
+- `paulmillr/encrypted-dns`: signed-profile distribution and protocol separation
+  review; the existing service profile and CMS identity were preserved.
+
+Search evidence now includes pages 1–10 (100 results requested per page) for both dated queries, plus 16 Locket DNS matches. The deduplicated discovery set has 1,969 repositories. GitHub's 1,000-result ceiling, ranking changes, unexamined code and incomplete semantic review remain explicit limits. The release does not claim all November DNS repositories have been reviewed.
+
+
+## November upstream provenance and license notes
+
+The November candidate review also recorded the license at each pinned source revision for the selected source revisions: m13253/dns-over-https (MIT, bb57124a), folbricht/routedns (BSD-3-Clause, 7cc4b65c), semihalev/sdns (MIT, 9e8b5dc), 0xERR0R/blocky (Apache-2.0, 520f598), AdguardTeam/dnsproxy (Apache-2.0, bc7deff), paulmillr/encrypted-dns (Unlicense, d604aa7), southpolesteve/workers-dns-tcp (MIT, 9a5f900), and NLnetLabs/unbound (BSD-style, 6031800). These were used as read-only design references and attribution evidence; their source files were not copied into the service.
+
+Useful ideas were limited to independently implemented, tested behavior: bounded cache bytes and TTL aging, signed-answer expiry guards, request coalescing/admission limits, and strict DoH framing. Routedns/DoQ stream handling, authoritative Workers TCP framing, full DNSSEC validation, DNS64, and alternate server stacks remain excluded because the current iOS profile speaks DoH to the existing service and those changes would require a separate protocol and deployment contract.
+
+The review remains bounded: metadata discovery found 1,969 distinct November repositories, while only selected candidate revisions received source/license inspection. No search result was treated as permission to import credentials, subscriptions, account data, or unverifiable premium behavior.
+
+
+## CloudFunctions transport errors
+
+An upstream transport failure now returns a sanitized `502 UNAVAILABLE` error with `Cache-Control: no-store`, replacing the fabricated HTTP 200 success. Genuine upstream application responses, including 403, are preserved. No mutation request is replayed. Two actual-router regressions cover transport failure/log privacy and application failure passthrough; the full 102-test VPS suite and stage/loopback/public smoke passed before deployment.
+
+The deployed backend SHA-256 changed from `ad91899a26c011987a5c34ad0f85a18e747750869cd4ccc9d9593f5644d27b4a` to `753ab3360a1f5489dc635bf0fbb5f6d2a7d3c638aec48d213dc6354b528639a3`. The exact change is in `dns/patches/cloudfunctions-error-deployed.patch`. Integration tests require the separately deployed full gateway and live in `dns/integration/`; they are not part of the standalone relay CI. The profile bytes remain unchanged.
