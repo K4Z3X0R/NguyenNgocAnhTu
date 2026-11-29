@@ -181,4 +181,3 @@ class DNSRelay:
         await asyncio.gather(*tasks, return_exceptions=True)
         if self.doh_session is not None and not self.doh_session.closed:
             await self.doh_session.close()
-
