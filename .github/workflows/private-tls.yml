@@ -1,0 +1,19 @@
+name: Private TLS hygiene
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  private-tls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reject tracked private keys
+        run: python .github/scripts/audit_private_keys.py
+      - name: Exercise private credential gate
+        run: python .github/scripts/test_private_tls.py -v
+      - name: Check legacy updater syntax
+        run: bash -n .github/scripts/update_vps.sh

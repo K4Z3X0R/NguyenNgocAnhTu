@@ -15,13 +15,14 @@ Tính năng lõi:
 3. Mock HTTPS Engine (Port 443):
    - RevenueCat: Mở khóa Locket Gold vĩnh viễn đến năm 2099 (cả GET & POST).
    - Firebase Remote Config: Ép video duration 45s, kích hoạt toàn bộ 28 danh mục bộ lọc (Hello Kitty, Shin, Aesthetic), Thời tiết & Mic ghi âm.
-   - Tự động kiểm tra và sinh/trích xuất chứng chỉ SSL (Self-Healing Certs) nếu thiếu.
+   - Yêu cầu chứng chỉ SSL riêng được quản trị cấp sẵn; không khôi phục khóa công khai.
 4. HTTP Server (Port 80): Cung cấp file .mobileconfig và CA root cert cho thiết bị.
 5. MIỄN NHIỄM 100% delay Zalo 5s & KHÔNG động chạm Spotify (Spotify kết nối trực tiếp, mượt mà).
 """
 
 from __future__ import annotations
 import base64
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -38,7 +39,7 @@ import urllib.parse
 import uuid
 
 BASE_DIR = Path(__file__).resolve().parent
-CERTS_DIR = BASE_DIR / "certs"
+CERTS_DIR = Path(os.environ.get("ANHTU_CERTS_DIR", str(BASE_DIR / "certs")))
 
 SERVER_IP = os.environ.get("SERVER_IP", "13.229.210.222")
 UPSTREAM_DNS_LIST = [os.environ.get("UPSTREAM_DNS", "1.1.1.1"), "8.8.8.8", "9.9.9.9"]
@@ -46,94 +47,10 @@ UPSTREAM_PORT = int(os.environ.get("UPSTREAM_PORT", "53"))
 HTTPS_PORT = int(os.environ.get("HTTPS_PORT", "443"))
 HTTP_PORT = int(os.environ.get("HTTP_PORT", "80"))
 
-# Embedded Anh Tu VIP Apex Root CA DER Base64 (Valid 2026-2036)
-EMBEDDED_CA_DER_B64 = "MIID4DCCAsigAwIBAgIUdj3vam8f7OlZReH+kWjBuEZLG9cwDQYJKoZIhvcNAQELBQAwgYcxCzAJBgNVBAYTAlZOMQ4wDAYDVQQIDAVIYW5vaTEOMAwGA1UEBwwFSGFub2kxGzAZBgNVBAoMEk5ndXllbiBOZ29jIEFuaCBUdTEZMBcGA1UECwwQVklQIEFwZXggU3lzdGVtczEgMB4GA1UEAwwXQW5oIFR1IFZJUCBBcGV4IFJvb3QgQ0EwHhcNMjYxMDI3MTMxMTA5WhcNMzYxMDI1MTMxMTA5WjCBhzELMAkGA1UEBhMCVk4xDjAMBgNVBAgMBUhhbm9pMQ4wDAYDVQQHDAVIYW5vaTEbMBkGA1UECgwSTmd1eWVuIE5nb2MgQW5oIFR1MRkwFwYDVQQLDBBWSVAgQXBleCBTeXN0ZW1zMSAwHgYDVQQDDBdBbmggVHUgVklQIEFwZXggUm9vdCBDQTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALqRQVQho9CzccgA8XTaBpCDLiKgk2Cy3buuf5bJUG8CNMPOFgJw8Za4xl/AhQPhmBh0/vqFW18JDSN+l7TWQvst4SfNAXBZphb9OvVJiNflk6imGKTlMoGjUSczdn7AbDOEQxNw7JjWb6Ul6LxloVtF2mdhtYYRHXEvt1AjiTLWAlIGJxK8TXOsU8eVyQpr8cpdHh+3Jzh++Lg7CUONJi/6y94ZhsNp4iQbeZRRCgpefumNPBf3WHV27EOqLI9MgsxZlZEjTwChblz9QKSejFYtVeZVd2grDKTTCgTJW7NTaViPAwvfwWkkJuAdDTCUtbVKXj7GwMT1Wvx+s1ji41sCAwEAAaNCMEAwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0OBBYEFIRohgmdgC9M5n1bxK8U6NuqQzBpMA0GCSqGSIb3DQEBCwUAA4IBAQBXiiRoc5MsL1UESg/P8VgsoL+ap/7RUuZkXtAu2N9h+OuJETDoxGqEeRhdyhIZgmEj7N8M3D0fX+BHm6ZBLZbYTYS3QNNfxdS5KYHkDdZy8UxWtR/2vvjNPUHIWjpLobQqNuFW9ONkHgOPl3KDaV8FyFhVa7/uhh3PR2jbeMGQ3zLa0/1zpgEtSZuU5HmmeVd6y7U5ZcB6re8QvpNUekYPAaa0DlEv6TyIu4/zfOy/wlhsI9Qw9lHrhVsQyL5I26oYiBz14+Tp1WtGyQS9PeXlplp2CqnEa3TKUJWxr8qe+SvJS8Y7UiUI2qzzBST8yBrGYvxUCYcO4DVAfHKCvmgW"
+# TLS material is provisioned outside version control through ANHTU_CERTS_DIR.
 
-EMBEDDED_CA_CRT = """-----BEGIN CERTIFICATE-----
-MIID4DCCAsigAwIBAgIUdj3vam8f7OlZReH+kWjBuEZLG9cwDQYJKoZIhvcNAQEL
-BQAwgYcxCzAJBgNVBAYTAlZOMQ4wDAYDVQQIDAVIYW5vaTEOMAwGA1UEBwwFSGFu
-b2kxGzAZBgNVBAoMEk5ndXllbiBOZ29jIEFuaCBUdTEZMBcGA1UECwwQVklQIEFw
-ZXggU3lzdGVtczEgMB4GA1UEAwwXQW5oIFR1IFZJUCBBcGV4IFJvb3QgQ0EwHhcN
-MjYxMDI3MTMxMTA5WhcNMzYxMDI1MTMxMTA5WjCBhzELMAkGA1UEBhMCVk4xDjAM
-BgNVBAgMBUhhbm9pMQ4wDAYDVQQHDAVIYW5vaTEbMBkGA1UECgwSTmd1eWVuIE5n
-b2MgQW5oIFR1MRkwFwYDVQQLDBBWSVAgQXBleCBTeXN0ZW1zMSAwHgYDVQQDDBdB
-bmggVHUgVklQIEFwZXggUm9vdCBDQTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCC
-AQoCggEBALqRQVQho9CzccgA8XTaBpCDLiKgk2Cy3buuf5bJUG8CNMPOFgJw8Za4
-xl/AhQPhmBh0/vqFW18JDSN+l7TWQvst4SfNAXBZphb9OvVJiNflk6imGKTlMoGj
-USczdn7AbDOEQxNw7JjWb6Ul6LxloVtF2mdhtYYRHXEvt1AjiTLWAlIGJxK8TXOs
-U8eVyQpr8cpdHh+3Jzh++Lg7CUONJi/6y94ZhsNp4iQbeZRRCgpefumNPBf3WHV2
-7EOqLI9MgsxZlZEjTwChblz9QKSejFYtVeZVd2grDKTTCgTJW7NTaViPAwvfwWkk
-JuAdDTCUtbVKXj7GwMT1Wvx+s1ji41sCAwEAAaNCMEAwDwYDVR0TAQH/BAUwAwEB
-/zAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0OBBYEFIRohgmdgC9M5n1bxK8U6NuqQzBp
-MA0GCSqGSIb3DQEBCwUAA4IBAQBXiiRoc5MsL1UESg/P8VgsoL+ap/7RUuZkXtAu
-2N9h+OuJETDoxGqEeRhdyhIZgmEj7N8M3D0fX+BHm6ZBLZbYTYS3QNNfxdS5KYHk
-DdZy8UxWtR/2vvjNPUHIWjpLobQqNuFW9ONkHgOPl3KDaV8FyFhVa7/uhh3PR2jb
-eMGQ3zLa0/1zpgEtSZuU5HmmeVd6y7U5ZcB6re8QvpNUekYPAaa0DlEv6TyIu4/z
-fOy/wlhsI9Qw9lHrhVsQyL5I26oYiBz14+Tp1WtGyQS9PeXlplp2CqnEa3TKUJWx
-r8qe+SvJS8Y7UiUI2qzzBST8yBrGYvxUCYcO4DVAfHKCvmgW
------END CERTIFICATE-----
-"""
 
-EMBEDDED_SERVER_CRT = """
------BEGIN CERTIFICATE-----
-MIIFCDCCA/CgAwIBAgIUV9l9QNO+wdqMOr4Lg99o6/ST/eYwDQYJKoZIhvcNAQEL
-BQAwgYcxCzAJBgNVBAYTAlZOMQ4wDAYDVQQIDAVIYW5vaTEOMAwGA1UEBwwFSGFu
-b2kxGzAZBgNVBAoMEk5ndXllbiBOZ29jIEFuaCBUdTEZMBcGA1UECwwQVklQIEFw
-ZXggU3lzdGVtczEgMB4GA1UEAwwXQW5oIFR1IFZJUCBBcGV4IFJvb3QgQ0EwHhcN
-MjYxMDI4MTczMTU4WhcNMjcxMDI5MTczMTU4WjBgMQswCQYDVQQGEwJWTjEbMBkG
-A1UECgwSTmd1eWVuIE5nb2MgQW5oIFR1MRkwFwYDVQQLDBBWSVAgQXBleCBTeXN0
-ZW1zMRkwFwYDVQQDDBAqLnJldmVudWVjYXQuY29tMIIBIjANBgkqhkiG9w0BAQEF
-AAOCAQ8AMIIBCgKCAQEA1/CDnqdI9wKDWrVvCopwfqmxmUwLCqViG4EptP/DTAIc
-4mFPL1TQ2DVAhodPR7f2qM7HDpG3/iYCITGnXZXcLQ8YlrG3vBl+EnTeBc8Rt/oF
-K+FoXc2U0kDDrVQ41mjSX+2+2w3g55nMQDnsCOirNTWU6ohuzmnX+LrJzAqovZzx
-tRIoIAHuwntH41yAWVfheZec0VT2vg54ZEHczl0csgLxuy4R0n3z/TVaMFXqz1gl
-8OMou3m9woGLzN5RjoZkUqd1I0jLmSLRHA64/Hx6H2r7KUP2cSnMtxwReHw3xfcH
-P1ObQy3qPeYXXyEhU2qahDXSnidOZ37xBvI3KK4oVQIDAQABo4IBkDCCAYwwDAYD
-VR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwEwYDVR0lBAwwCgYIKwYBBQUHAwEw
-HQYDVR0OBBYEFHbCWGTqKopGo6LvMC9umAIV9adNMB8GA1UdIwQYMBaAFIRohgmd
-gC9M5n1bxK8U6NuqQzBpMIIBFQYDVR0RBIIBDDCCAQiCEmFwaS5yZXZlbnVlY2F0
-LmNvbYIQKi5yZXZlbnVlY2F0LmNvbYIOcmV2ZW51ZWNhdC5jb22CEmFwcC5yZXZl
-bnVlY2F0LmNvbYIjZmlyZWJhc2VyZW1vdGVjb25maWcuZ29vZ2xlYXBpcy5jb22C
-K2ZpcmViYXNlcmVtb3RlY29uZmlncmVhbHRpbWUuZ29vZ2xlYXBpcy5jb22CK3Vz
-LWNlbnRyYWwxLWxvY2tldC00MjUyYS5jbG91ZGZ1bmN0aW9ucy5uZXSCDWRvaC5h
-bmh0dS52aXCCFzEzLjIyOS4yMTAuMjIyLnNzbGlwLmlvhwQN5dLegglsb2NhbGhv
-c3SHBH8AAAEwDQYJKoZIhvcNAQELBQADggEBAGZc+UZs0MtPW9P3P+1ouy/bbZ7o
-95szo6l6IwtR9VgmXKsrLiYB1ARP08d5rDc8whujMjw38Hovwpq7mGmEtNANunkz
-m9zfNDBkVnylP5IRUn1wLQTP3+/N3JsQ6FO1Vq7c6kbPKFwMJ/7kAo7sIE5N8dm/
-UM6n+nzRjrL0RfijqRSd4yD/4jnZbuUbfSfuahHKwSzsKyPYRzzZORl43K5vSNv0
-q4DDe/GbckVjJ8uAbl5mwBAkS8guxbEy1ZDPu9Ve4z2FB07jkUf8CDFl4uIQstth
-/TP3tBo9qYg60K3eS5n1HsHAYSBk1ZA+WwAAJ4NTGu0N+BBNWukyxWSsjNo=
------END CERTIFICATE-----
-"""
 
-EMBEDDED_SERVER_KEY = """-----BEGIN RSA PRIVATE KEY-----
-MIIEpQIBAAKCAQEA1/CDnqdI9wKDWrVvCopwfqmxmUwLCqViG4EptP/DTAIc4mFP
-L1TQ2DVAhodPR7f2qM7HDpG3/iYCITGnXZXcLQ8YlrG3vBl+EnTeBc8Rt/oFK+Fo
-Xc2U0kDDrVQ41mjSX+2+2w3g55nMQDnsCOirNTWU6ohuzmnX+LrJzAqovZzxtRIo
-IAHuwntH41yAWVfheZec0VT2vg54ZEHczl0csgLxuy4R0n3z/TVaMFXqz1gl8OMo
-u3m9woGLzN5RjoZkUqd1I0jLmSLRHA64/Hx6H2r7KUP2cSnMtxwReHw3xfcHP1Ob
-Qy3qPeYXXyEhU2qahDXSnidOZ37xBvI3KK4oVQIDAQABAoIBABrI0XqfY1SIMkTR
-FmnnTBbZ85aBMSlr5CRnPAYgZ1gJNw35ZfoH+jOnP06wf+v0bJr5swUinADhNAhs
-AUeBbCMGqVUfzBt/yfx+FIAB9D+uum978RcZhekicWMRfE9UByww8Ch5qzjvAb/B
-r35XZc0ezU7eB2iBBnHqsVcmx1FlaNlCGfvnhBCF6rCr7YQ5IK7mqb1VJSZMyT03
-gzfkAs7R6GidpmrA0hHImo3B25Fl5qL7Jwe92Ky9bYDkkEOYLKTA3TaORDaytCcY
-5r4NkqOs3j6ijM26Wp9ftXl0J8rnOElMEe1M4qrVTRs2oX49UaZBFzlyxrNkDdfX
-7Aww0Q0CgYEA8Q7s0VALolXWdRMjSp+dW0DiNhISUL0Seg/Ay1ziIyqVUMkhJn+8
-jApYWPuA0TlB6LSym18gh3Dw74Rm0B3O9EkgVcjv1VOep9ardLIRr5K8lJCviAAg
-v9wLBwSAIZlgGlNslqvScsOu3/JxLx9wBw+oxZyS38iFEmUobxavBmcCgYEA5VMC
-D2tcPV6xghSS1KltRuPLdQtxjn8k4oW7+e/6LmDT6HqxdwKJk3OtOG6rrW8dw8YB
-kMPmEEoA52nQn6Lmuz4qsacEEPpg5QijO4F8sD7pOw7W5cnGfwYC7+ZoUUh9wdr6
-2dg8syn5fmRJguHaZPx6vSAAUdT2HV4eb5rtzeMCgYEA1+zWlGdvBGp/Pz91TVLM
-UQE9n9FwNoImGtAhkggRSA7M0SBYYXPqIEbj/FDMgp0XPKsfka0UJj40k1e2AJWy
-237lR/JFYoEUjKLt0gnvbaWy5iD0Go6Cx1kDR7XwUChivTIdApnGWKaP7mnsmJlA
-cBLGyrwFlA65pFCYd2mKPeECgYEAxRN2BMxN48u6HsERgkLsT2y6T6b6+uvXRfiK
-F/wc87hwxCyU0GLU2mwh5Apv7Uc9vB4xADjqQPtoFXfBOz9irG17gVq3yuNxW8L1
-jND11/zosMFK+wVRWZ5P7d0Drz7uHCfVRltnps0exXjoF9uCtSCpVljnDWxH6esV
-mvH5BeMCgYEAgKbuklCxMsyUNBVk4LWQaiwrweuEwn5pM6RC7F6GX6SpMReS0Xpi
-s/Fcy+FGFRAlFKUmmyN6C7ZGKe2jr6KZ85HbDqKWsksTrIAYztOV3tyEglQb4HxR
-DxJVV0j8xrqBLuVOQilYKz8XYPi1w5sqCUla15Vh6XCYS2GN25kG5vw=
------END RSA PRIVATE KEY-----
-"""
 
 # CHỈ định tuyến các domain can thiệp Locket Gold (Tuyệt đối không can thiệp Spotify hay Google Auth/Storage)
 TARGET_DOMAINS: Set[str] = {
@@ -250,28 +167,21 @@ AD_DOMAINS: Set[str] = {
 
 
 def ensure_certs() -> None:
-    """Tự động đảm bảo các file SSL certs tồn tại, không bao giờ để crash server HTTPS."""
-    CERTS_DIR.mkdir(parents=True, exist_ok=True)
-    server_crt = CERTS_DIR / "server.crt"
-    server_key = CERTS_DIR / "server.key"
-    ca_crt = CERTS_DIR / "ca.crt"
-    ca_der = CERTS_DIR / "ca.der"
-
-    if not server_crt.exists() or server_crt.stat().st_size == 0:
-        server_crt.write_text(EMBEDDED_SERVER_CRT.strip() + "\n", encoding="utf-8")
-        print("  ✓ Đã tự động khởi tạo certs/server.crt")
-
-    if not server_key.exists() or server_key.stat().st_size == 0:
-        server_key.write_text(EMBEDDED_SERVER_KEY.strip() + "\n", encoding="utf-8")
-        print("  ✓ Đã tự động khởi tạo certs/server.key")
-
-    if not ca_crt.exists() or ca_crt.stat().st_size == 0:
-        ca_crt.write_text(EMBEDDED_CA_CRT.strip() + "\n", encoding="utf-8")
-        print("  ✓ Đã tự động khởi tạo certs/ca.crt")
-
-    if not ca_der.exists() or ca_der.stat().st_size == 0:
-        ca_der.write_bytes(base64.b64decode(EMBEDDED_CA_DER_B64))
-        print("  ✓ Đã tự động khởi tạo certs/ca.der")
+    """Require administrator-provisioned credentials; never restore public keys."""
+    required = [CERTS_DIR / name for name in ("server.crt", "server.key", "ca.crt", "ca.der")]
+    missing = [path.name for path in required if not path.is_file() or path.stat().st_size == 0]
+    if missing:
+        raise RuntimeError(
+            "Provision private TLS credentials in ANHTU_CERTS_DIR before startup; missing: "
+            + ", ".join(missing)
+        )
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.load_cert_chain(str(CERTS_DIR / "server.crt"), str(CERTS_DIR / "server.key"))
+    pem_der = ssl.PEM_cert_to_DER_cert((CERTS_DIR / "ca.crt").read_text(encoding="ascii"))
+    if pem_der != (CERTS_DIR / "ca.der").read_bytes():
+        raise RuntimeError("Provisioned ca.crt and ca.der do not match")
+    if hashlib.sha256(pem_der).hexdigest() == "3133647944b2bf47e42999559c53c3364209782fa38a31224beb8235e5d511df":
+        raise RuntimeError("Legacy public CA is compromised; provision a new private CA")
 
 
 def parse_dns_qname(data: bytes, offset: int = 12) -> Tuple[str, int]:
@@ -735,6 +645,7 @@ def get_firebase_config_json() -> bytes:
 
 
 def generate_profile_bytes(username: str | None = None) -> bytes:
+    ensure_certs()
     top_uuid = str(uuid.uuid4()).upper()
     ca_uuid = str(uuid.uuid4()).upper()
     dns_uuid = str(uuid.uuid4()).upper()
@@ -758,7 +669,7 @@ def generate_profile_bytes(username: str | None = None) -> bytes:
                 "PayloadUUID": ca_uuid,
                 "PayloadDisplayName": "Anh Tú Root CA",
                 "PayloadDescription": "Kích hoạt Locket Gold 2099",
-                "PayloadContent": base64.b64decode(EMBEDDED_CA_DER_B64)
+                "PayloadContent": (CERTS_DIR / "ca.der").read_bytes()
             },
             {
                 "PayloadType": "com.apple.dnsSettings.managed",
@@ -925,22 +836,8 @@ class UnifiedRequestHandler(BaseHTTPRequestHandler):
         # 5. Profile Download (.mobileconfig, /profile, /download)
         if path.endswith(".mobileconfig") or path in ("/profile", "/download"):
             username = qs.get("username", [None])[0]
-            # Ưu tiên sinh động theo tên người dùng nếu có yêu cầu
-            if username:
-                data = generate_profile_bytes(username)
-            else:
-                profile_candidates = [
-                    BASE_DIR / "DNS.mobileconfig",
-                    BASE_DIR / "AnhTu_VIP.mobileconfig",
-                    ROOT / "DNS.mobileconfig" if 'ROOT' in globals() else None
-                ]
-                data = None
-                for c in profile_candidates:
-                    if c and c.exists() and c.stat().st_size > 100:
-                        data = c.read_bytes()
-                        break
-                if not data:
-                    data = generate_profile_bytes()
+            # Old cached profiles may embed the compromised shared CA.
+            data = generate_profile_bytes(username)
 
             filename = "DNS.mobileconfig"
             self.send_response(200)
@@ -1112,3 +1009,4 @@ if __name__ == "__main__":
     t_http = threading.Thread(target=run_http_server, args=(HTTP_PORT,), daemon=True)
     t_http.start()
     run_https_server(HTTPS_PORT)
+

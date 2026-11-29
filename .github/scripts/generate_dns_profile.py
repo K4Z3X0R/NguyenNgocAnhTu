@@ -21,33 +21,15 @@ Hồ sơ cấu hình chuẩn Apple com.apple.dnsSettings.managed + Root CA riên
 """
 
 from __future__ import annotations
-import base64
+import os
+import hashlib
 from pathlib import Path
 import plistlib
 import uuid
 
 ROOT = Path(__file__).resolve().parents[2]
 
-# Root CA DER Base64 riêng của Nguyễn Ngọc Anh Tú (CN=Anh Tu VIP Apex Root CA, Valid 2026-2036)
-CA_DER_B64 = (
-    "MIID4DCCAsigAwIBAgIUdj3vam8f7OlZReH+kWjBuEZLG9cwDQYJKoZIhvcNAQELBQAwgYcxCzAJBgNV"
-    "BAYTAlZOMQ4wDAYDVQQIDAVIYW5vaTEOMAwGA1UEBwwFSGFub2kxGzAZBgNVBAoMEk5ndXllbiBOZ29j"
-    "IEFuaCBUdTEZMBcGA1UECwwQVklQIEFwZXggU3lzdGVtczEgMB4GA1UEAwwXQW5oIFR1IFZJUCBBcGV4"
-    "IFJvb3QgQ0EwHhcNMjYxMDI3MTMxMTA5WhcNMzYxMDI1MTMxMTA5WjCBhzELMAkGA1UEBhMCVk4xDjAM"
-    "BgNVBAgMBUhhbm9pMQ4wDAYDVQQHDAVIYW5vaTEbMBkGA1UECgwSTmd1eWVuIE5nb2MgQW5oIFR1MRkw"
-    "FwYDVQQLDBBWSVAgQXBleCBTeXN0ZW1zMSAwHgYDVQQDDBdBbmggVHUgVklQIEFwZXggUm9vdCBDQTCC"
-    "ASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALqRQVQho9CzccgA8XTaBpCDLiKgk2Cy3buuf5bJ"
-    "UG8CNMPOFgJw8Za4xl/AhQPhmBh0/vqFW18JDSN+l7TWQvst4SfNAXBZphb9OvVJiNflk6imGKTlMoGj"
-    "USczdn7AbDOEQxNw7JjWb6Ul6LxloVtF2mdhtYYRHXEvt1AjiTLWAlIGJxK8TXOsU8eVyQpr8cpdHh+3"
-    "Jzh++Lg7CUONJi/6y94ZhsNp4iQbeZRRCgpefumNPBf3WHV27EOqLI9MgsxZlZEjTwChblz9QKSejFYt"
-    "VeZVd2grDKTTCgTJW7NTaViPAwvfwWkkJuAdDTCUtbVKXj7GwMT1Wvx+s1ji41sCAwEAAaNCMEAwDwYD"
-    "VR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0OBBYEFIRohgmdgC9M5n1bxK8U6NuqQzBp"
-    "MA0GCSqGSIb3DQEBCwUAA4IBAQBXiiRoc5MsL1UESg/P8VgsoL+ap/7RUuZkXtAu2N9h+OuJETDoxGqE"
-    "eRhdyhIZgmEj7N8M3D0fX+BHm6ZBLZbYTYS3QNNfxdS5KYHkDdZy8UxWtR/2vvjNPUHIWjpLobQqNuFW"
-    "9ONkHgOPl3KDaV8FyFhVa7/uhh3PR2jbeMGQ3zLa0/1zpgEtSZuU5HmmeVd6y7U5ZcB6re8QvpNUekYP"
-    "Aaa0DlEv6TyIu4/zfOy/wlhsI9Qw9lHrhVsQyL5I26oYiBz14+Tp1WtGyQS9PeXlplp2CqnEa3TKUJWx"
-    "r8qe+SvJS8Y7UiUI2qzzBST8yBrGYvxUCYcO4DVAfHKCvmgW"
-)
+# Administrator-provisioned public CA is read from ANHTU_CERTS_DIR; no legacy shared CA fallback.
 
 # Danh sách SupplementalMatchDomains trên VPS riêng 13.229.210.222 (Locket Gold + 35 Filters + Full Spotify/DoubleClick/Akamai AdBlock)
 MATCH_DOMAINS = [
@@ -78,7 +60,12 @@ def build_profile_dict(display_name: str | None = None) -> dict:
 
     name = display_name or "👑 Anh Tú • DNS Locket Gold 2099"
 
-    ca_der_bytes = base64.b64decode(CA_DER_B64)
+    ca_der_path = Path(os.environ.get("ANHTU_CERTS_DIR", str(Path(__file__).resolve().parent / "certs"))) / "ca.der"
+    ca_der_bytes = ca_der_path.read_bytes()
+    if not ca_der_bytes:
+        raise ValueError("Provision a new private CA before generating profiles")
+    if hashlib.sha256(ca_der_bytes).hexdigest() == "3133647944b2bf47e42999559c53c3364209782fa38a31224beb8235e5d511df":
+        raise ValueError("Legacy public CA is compromised; provision a new private CA")
 
     return {
         "PayloadDisplayName": name,
@@ -148,3 +135,4 @@ if __name__ == "__main__":
     scripts_dir = ROOT / ".github" / "scripts"
     generate_mobileconfig(scripts_dir / "DNS.mobileconfig", binary=False)
     generate_mobileconfig(scripts_dir / "AnhTu_VIP.mobileconfig", binary=False)
+

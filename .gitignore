@@ -29,3 +29,12 @@ tmp/
 .idea/
 *.sublime-project
 *.sublime-workspace
+
+# Private deployment credentials must stay outside the public tree.
+*.key
+*.pem
+*.p12
+*.pfx
+.env
+.env.*
+.github/scripts/certs/
