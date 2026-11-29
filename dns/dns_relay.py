@@ -1,0 +1,139 @@
+"""Bounded, TTL-aware forwarding cache for the existing DoH handler."""
+import asyncio
+import math
+import time
+from collections import OrderedDict
+
+import dns.asyncquery
+import dns.exception
+import dns.flags
+import dns.message
+import dns.rcode
+import dns.rdatatype
+
+
+class DNSRelay:
+    def __init__(self, servers=("1.1.1.1", "8.8.8.8"), capacity=4096,
+                 byte_capacity=8 * 1024 * 1024, pending_capacity=128):
+        self.servers = servers
+        self.capacity = capacity
+        self.byte_capacity = byte_capacity
+        self.pending_capacity = min(capacity, pending_capacity)
+        self.cache_bytes = 0
+        self.cache = OrderedDict()
+        self.pending = {}
+
+    def discard(self, key):
+        entry = self.cache.pop(key, None)
+        if entry is not None:
+            self.cache_bytes -= len(key) + len(entry[2]) + 256
+
+    @staticmethod
+    def key(query):
+        # Preserve flags, question case, class, EDNS DO/ECS/cookies and options.
+        # Only the transaction ID is shared; it is restored per caller below.
+        wire = query.to_wire()
+        return b"\x00\x00" + wire[2:]
+
+    @staticmethod
+    def lifetime(response):
+        if response.flags & dns.flags.TC or response.rcode() not in (dns.rcode.NOERROR, dns.rcode.NXDOMAIN):
+            return 0
+        records = [rr for section in (response.answer, response.authority, response.additional) for rr in section]
+        ttls = [rr.ttl for rr in records]
+        has_answer = any(rr.rdtype == response.question[0].rdtype for rr in response.answer)
+        if response.rcode() == dns.rcode.NXDOMAIN or not has_answer:
+            soa = [min(rr.ttl, item.minimum) for rr in response.authority
+                   if rr.rdtype == dns.rdatatype.SOA for item in rr]
+            # Never cache empty synthetic negatives without an authoritative SOA.
+            if not soa:
+                return 0
+            ttls.extend(soa)
+        lifetime = min([300] + ttls) if ttls else 0
+        # A DNSSEC signature can expire before the RR TTL.  The forwarding
+        # cache does not validate DNSSEC, but it must never serve a signed
+        # answer beyond the signature's advertised validity window.
+        now = int(time.time())
+        for section in (response.answer, response.authority, response.additional):
+            for rrset in section:
+                if rrset.rdtype != dns.rdatatype.RRSIG:
+                    continue
+                for rdata in rrset:
+                    remaining = int(rdata.expiration) - now
+                    lifetime = min(lifetime, remaining, int(rdata.original_ttl))
+        return max(0, lifetime)
+
+    async def exchange(self, query):
+        for server in self.servers:
+            try:
+                response = await dns.asyncquery.udp(query, server, timeout=1.0)
+                if response.flags & dns.flags.TC:
+                    response = await dns.asyncquery.tcp(query, server, timeout=1.5)
+                if response.rcode() in (dns.rcode.SERVFAIL, dns.rcode.REFUSED):
+                    continue
+                return response
+            except (OSError, EOFError, dns.exception.DNSException):
+                continue
+        response = dns.message.make_response(query)
+        response.set_rcode(dns.rcode.SERVFAIL)
+        return response
+
+    async def fill(self, key, query):
+        response = await self.exchange(query)
+        lifetime = self.lifetime(response)
+        if lifetime > 0 and not response.had_tsig:
+            now = time.monotonic()
+            wire = response.to_wire()
+            cost = len(key) + len(wire) + 256
+            if cost <= self.byte_capacity:
+                self.discard(key)
+                self.cache[key] = (now, now + lifetime, wire)
+                self.cache_bytes += cost
+                self.cache.move_to_end(key)
+                while len(self.cache) > self.capacity or self.cache_bytes > self.byte_capacity:
+                    self.discard(next(iter(self.cache)))
+        return response.to_wire()
+
+    async def resolve(self, query):
+        if query.had_tsig:
+            return await self.exchange(query), "bypass"
+        key = self.key(query)
+        entry = self.cache.get(key)
+        if entry:
+            inserted, expires, wire = entry
+            now = time.monotonic()
+            if now < expires:
+                self.cache.move_to_end(key)
+                response = dns.message.from_wire(wire)
+                # Recheck absolute signature expiry in case the wall clock
+                # advanced while the monotonic cache deadline is still live.
+                if self.lifetime(response) > 0:
+                    response.id = query.id
+                    age = math.ceil(now - inserted)
+                    remaining = min(math.floor(expires - now), self.lifetime(response))
+                    for section in (response.answer, response.authority, response.additional):
+                        for rr in section:
+                            rr.ttl = max(0, min(rr.ttl - age, remaining))
+                    return response, "hit"
+            self.discard(key)
+        task = self.pending.get(key)
+        state = "coalesced" if task else "miss"
+        if task is None:
+            # Bound outstanding work as well as stored cache entries.
+            if len(self.pending) >= self.pending_capacity:
+                response = dns.message.make_response(query)
+                response.set_rcode(dns.rcode.SERVFAIL)
+                return response, "busy"
+            task = asyncio.create_task(self.fill(key, query))
+            self.pending[key] = task
+            task.add_done_callback(lambda done: self.pending.pop(key, None))
+        wire = await asyncio.shield(task)
+        response = dns.message.from_wire(wire)
+        response.id = query.id
+        return response, state
+
+    async def close(self):
+        tasks = list(self.pending.values())
+        for task in tasks:
+            task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)

@@ -1,0 +1,92 @@
+# November 2026 DNS integration release
+
+This release records the reviewed changes that are actually compatible with the
+Singapore DoH service at `nguyenngocanhtu.duckdns.org`. The review covered the
+workspace corpus, six supplied mobileconfig files, the supplied `g.txt` checklist,
+the pinned GitHub export of `K4Z3X0R/NguyenNgocAnhTu`, and a dated public-repository
+search. Source files were treated as untrusted data and were not executed.
+
+## Published artifact
+
+- Profile: [`LocketGold_AnhTu_Ultra_VIP.mobileconfig`](../LocketGold_AnhTu_Ultra_VIP.mobileconfig)
+- Endpoint: `https://nguyenngocanhtu.duckdns.org/dns-query`
+- Download: `https://nguyenngocanhtu.duckdns.org/LocketGold_AnhTu_Ultra_VIP.mobileconfig`
+- SHA-256: `5a460cc628c0009960dd6afdf904bb1bd50ef8c5891b913e9161979e5c65e9a2`
+- Size: 9,873 bytes
+- Payloads: one `com.apple.dnsSettings.managed` payload and the service CA used by
+  the existing deployment. No MDM, account, receipt, or entitlement payload was
+  added.
+
+## Integrated and tested
+
+- RFC 8484 GET/POST parsing with strict media type, base64, class, and 65,535-byte
+  wire limits, including chunked and compressed request limits.
+- Bounded TTL/byte cache and request coalescing with a separate in-flight limit;
+  cache entries age their TTLs and oversized replies are never retained.
+- Signed-answer retention is capped by each observed RRSIG expiration and original
+  TTL. Cache hits recheck wall-clock expiry and cannot advertise a longer TTL than
+  the remaining entry/signature lifetime. Five targeted regressions reproduce the
+  old retention error and verify expiry, clock jumps and TTL bounds. This is cache
+  hygiene, not DNSSEC cryptographic validation.
+- Synthetic ad NXDOMAIN responses with SOA negative-cache semantics and exact
+  Locket/Spotify/YouTube routing boundaries.
+- Regional Spotify `spclient` recognition while preserving genuine dealer, login,
+  CDN, and non-API answers; compressed upstream request normalization and safe
+  retry only for read-like metadata requests.
+- Bounded image/AI response sizes, bounded photobooth sessions, queue admission,
+  cancellation deadlines, EXIF-aware rendering, and failure responses that never
+  save a blank successful card.
+- Firebase catalog validation and the two distinct festive catalog additions that
+  have both mocked dispatch checks and real synthetic-image checks.
+- TLS verification for normal upstreams, exact storage-authority allowlisting,
+  path-containment checks, public-status privacy reduction, dedicated service-user
+  isolation, and canonical CMS/profile verification.
+
+## Reviewed but not imported
+
+- Foreign Root CAs, private keys, subscriber databases, bearer tokens, receipt or
+  entitlement mutations, MITM unlock scripts, and account/payment bots.
+- Android LSPosed/Hermes hooks and desktop app-backup patchers; they cannot run in
+  an iOS DNS profile or the Ubuntu resolver.
+- Broad Spotify/Akamai parent interception, certificate-revocation blocking, and
+  unverified “Premium” or ad-free claims.
+- Cloudflare Workers TCP/AI demo code: useful framing ideas, but it is an
+  authoritative TCP service with a different deployment model and is not enabled
+  on the current DoH endpoint.
+- Blocky's full DNSSEC validation and DNS64 pipeline: the current service does not
+  perform DNSSEC validation. Only the independently implemented signed-answer cache
+  lifetime guard was integrated after reproducing the defect.
+
+## Verification scope
+
+The final VPS-runtime suite passed 94 tests, including the five new signed-cache
+cases. The browser DNS-wire/device suite passed 15 tests. Four profile regressions
+also passed independently. The release was checked with profile/CMS parsing,
+local staged backend smoke tests, public HTTPS/DoH probes, route and MIME checks,
+and byte-equality checks across the canonical, `dist`, deployment, and web copies.
+The remaining evidence limits are physical iPhone installation/playback feedback,
+visual acceptance of every individual generated filter, and full semantic recovery
+of every malformed or vendor source in the reference corpus.
+
+The public GitHub repository is source material and a release mirror only. It is
+not an authorization to copy private keys or to claim that a DNS profile grants
+third-party subscriptions.
+
+## Upstream review evidence
+
+- `0xERR0R/blocky` November 27 commit
+  `55c102f2058628ffdcd0b315b65e740a628d2326` and
+  `resolver/caching_resolver.go`: signed TTL aging and cache-lifetime review.
+- `AdguardTeam/dnsproxy/proxy/cache.go` blob
+  `6ad78ac0d6b07e3df1a6e9f094f845b41f116e8a`: byte-bounded cache review.
+- `southpolesteve/workers-dns-tcp` November 20 head
+  `9a5f9002079e3418eb77f9a02395ecc9d028a8a0`: MIT-licensed TCP framing and
+  DNS wire/EDNS review. Two source files analyzed inertly by REA: 1,435 AST nodes,
+  zero parse failures; 504 semantic unknowns remain. No Workers code deployed.
+- `paulmillr/encrypted-dns`: signed-profile distribution and protocol separation
+  review; the existing service profile and CMS identity were preserved.
+
+Search evidence includes first-page topic/created queries, an additional page 2
+of 100 results for each, and 16 Locket DNS matches. The intervening result ranges,
+unexamined result pages and full semantic source review remain explicit gaps.
+The release does not claim all November DNS repositories have been reviewed.
