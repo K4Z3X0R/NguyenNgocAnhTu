@@ -90,3 +90,12 @@ Search evidence includes first-page topic/created queries, an additional page 2
 of 100 results for each, and 16 Locket DNS matches. The intervening result ranges,
 unexamined result pages and full semantic source review remain explicit gaps.
 The release does not claim all November DNS repositories have been reviewed.
+
+
+## November upstream provenance and license notes
+
+The November candidate review also recorded the license at each pinned source revision before any design was adapted: m13253/dns-over-https (MIT, bb57124a), folbricht/routedns (BSD-3-Clause, 7cc4b65c), semihalev/sdns (MIT, 9e8b5dc), 0xERR0R/blocky (Apache-2.0, 520f598), AdguardTeam/dnsproxy (Apache-2.0, bc7deff), paulmillr/encrypted-dns (Unlicense, d604aa7), southpolesteve/workers-dns-tcp (MIT, 9a5f900), and NLnetLabs/unbound (BSD-style, 6031800). These were used as read-only design references and attribution evidence; their source files were not copied into the service.
+
+Useful ideas were limited to independently implemented, tested behavior: bounded cache bytes and TTL aging, signed-answer expiry guards, request coalescing/admission limits, and strict DoH framing. Routedns/DoQ stream handling, authoritative Workers TCP framing, full DNSSEC validation, DNS64, and alternate server stacks remain excluded because the current iOS profile speaks DoH to the existing service and those changes would require a separate protocol and deployment contract.
+
+The review remains bounded: metadata discovery found 1,969 distinct November repositories, while only selected candidate revisions received source/license inspection. No search result was treated as permission to import credentials, subscriptions, account data, or unverifiable premium behavior.
