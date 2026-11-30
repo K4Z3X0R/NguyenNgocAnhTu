@@ -67,7 +67,7 @@ search. Source files were treated as untrusted data and were not executed.
 
 ## Verification scope
 
-The latest VPS-runtime suite passed 122 tests against staged modules whose
+The latest VPS-runtime suite passed 124 tests against staged modules whose
 SHA-256 hashes match production. This includes cache, protocol, signature,
 HTTPS-fallback, HTTP `Age`, prefetch, transport, resource and privacy regressions.
 The earlier browser DNS-wire/device suite passed 15 tests; four profile
@@ -117,7 +117,7 @@ The deployed backend SHA-256 changed from `ad91899a26c011987a5c34ad0f85a18e74775
 ## Latest production checkpoint
 
 The deployed relay SHA-256 is
-`8645dc2bf4904f4e20e5585e47744908185100f94c26eeb1d89f6c63b90ca4cf`.
+`fcbca528e7042951a151cdf4445d1cb01316aa1fea4ffd8ee50314f3d4fd92fc`.
 The prefetch release is commit
 `e0e659c6999762e0f7000dbc97f783b4359fb2d7`; its CI, DNS regression, private-TLS
 and Pages workflows passed. The current full gateway, filter engine and relay
@@ -126,12 +126,7 @@ DoH routing smoke checks passed; the site, health and status routes returned
 HTTP 200. The iPhone download returned the canonical 9,873-byte profile with the
 Apple configuration MIME type and the SHA-256 listed above.
 
-Direct inert Python review now records 52 source paths, four deployment/config
-files and 168 function/module decisions. It includes the duplicate Telegram bot
-copies, media bot, account databases/queues, plist patcher, archive-analysis
-scripts and the all-in-one payment-webhook server. Every indexed Python content
-has a focused decision, but 161 indexed symbols remain inventory-only; family
-dispositions are boundary classifications, not full semantic completion. The public
+Direct inert Python review now binds all 41 indexed Python contents (10,434 lines) and all indexed symbols to 386 hash-bound decisions, with 0 inventory-only symbols. It includes duplicate Telegram bot copies, media bots, account databases/queues, the plist patcher, archive-analysis scripts, the legacy DNS/MITM server and the all-in-one payment-webhook server. These are static boundary decisions from inert source text, not full dynamic/runtime semantic completion. The public
 [Python server review](PYTHON_SERVER_REVIEW.md) explains exclusions and useful
 ideas. No account operation or new third-party application was deployed from
 that review. Full-repository semantics, all effect visuals and physical iPhone
@@ -185,7 +180,7 @@ change does not grant a subscription or alter account/playback entitlements.
 
 Current post-rollout checkpoint: `mock_server.py` is SHA-256
 `26adde35534d312baaf890cbeed421d74c0c2c216b386c059574978f4f94e3a0`,
-`dns_relay.py` remains `8645dc2bf4904f4e20e5585e47744908185100f94c26eeb1d89f6c63b90ca4cf`,
+`dns_relay.py` remains `fcbca528e7042951a151cdf4445d1cb01316aa1fea4ffd8ee50314f3d4fd92fc`,
 and `filter_engine.py` remains `5513aeb13adec5f1c2303ae6f4a003c7567432b7c858bed5e2d53f6c175d8753`.
 The canonical profile remains 9,873 bytes with SHA-256
 `5a460cc628c0009960dd6afdf904bb1bd50ef8c5891b913e9161979e5c65e9a2`.
