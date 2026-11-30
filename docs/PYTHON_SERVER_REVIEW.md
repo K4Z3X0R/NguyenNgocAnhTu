@@ -6,11 +6,18 @@ the repositories are current upstream or that every behavior was exercised.
 
 ## Scope
 
-The review covered 11 Python source files (58 function/class decisions) and four
-deployment/configuration files. The files were decoded and parsed with Python's
-AST machinery; they were not imported, installed, executed, or connected to the
-referenced services. Exact source hashes and line locations are retained in the
-private QA report `qa/november-research/python-server-semantic-decisions.json`.
+The focused review records 78 function/class decisions across 17 Python paths
+(14 distinct contents), plus four deployment/configuration files. Duplicate
+copies retain their occurrence paths and are matched by SHA-256. A decision on
+one function does not establish full review of every function in that file.
+
+The original inert Python index contains 41 distinct contents / 10,434 lines.
+Thirteen indexed contents now have focused manual decisions; 28 retain AST-only
+coverage. The additional all-in-one server is outside that original index.
+No reference module was imported, installed, executed, or connected to its
+services. Exact hashes, locations and remaining symbols are retained in the
+private QA reports `python-server-semantic-decisions.json` and
+`python-semantic-coverage.json` under `qa/november-research/`.
 
 ## Compatible ideas retained
 
@@ -42,6 +49,9 @@ Specific examples excluded from integration include:
 - Public account lookup/status routes and raw subscriber JSON.
 - NextDNS rule writes that ignore POST status or report success without an
   independent readback.
+- An all-in-one payment webhook that reads an unbounded request body, logs
+  transfer content and amount, and returns success without signature, replay or
+  idempotency checks.
 - Unbounded HTML/media reads, unbounded `gather`, and caller-controlled account
   queues without expiry or ownership binding.
 - Docker/server launchers that replace the existing Nginx/TLS/listener contract.
@@ -54,6 +64,12 @@ TTL/LRU cache and prefetch, RFC 8484 validation, HTTPS DoH fallback with TLS
 verification, HTTP `Age` handling, DNSSEC signature-expiry guards, honest errors,
 and resource/privacy limits. The canonical
 `LocketGold_AnhTu_Ultra_VIP.mobileconfig` remains byte-for-byte unchanged.
+
+The supplied reference profile with SHA-256
+`45671ffe38ce6cf47a3fc07bf110e27337503b1bc73c1c3384ae0cb2e8703225` was also
+kept outside production: OpenSSL rejects the truncated CMS container, and the
+embedded XML also fails plist parsing. Readable strings do not establish a valid
+signature or a deployable configuration.
 
 ## Limits
 

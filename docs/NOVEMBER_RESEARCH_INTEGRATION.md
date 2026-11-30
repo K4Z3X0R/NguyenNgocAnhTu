@@ -126,9 +126,17 @@ DoH routing smoke checks passed; the site, health and status routes returned
 HTTP 200. The iPhone download returned the canonical 9,873-byte profile with the
 Apple configuration MIME type and the SHA-256 listed above.
 
-Direct inert Python review now records 11 source files, four deployment/config
-files and 58 function/class decisions. The public
+Direct inert Python review now records 17 source files, four deployment/config
+files and 78 function/class decisions. It includes the duplicate Telegram bot
+copies and the all-in-one payment-webhook server. The public
 [Python server review](PYTHON_SERVER_REVIEW.md) explains exclusions and useful
 ideas. No account operation or new third-party application was deployed from
 that review. Full-repository semantics, all effect visuals and physical iPhone
 installation/playback remain unresolved; the overall research goal is active.
+
+One additional reference profile, SHA-256
+`45671ffe38ce6cf47a3fc07bf110e27337503b1bc73c1c3384ae0cb2e8703225`, has a
+truncated CMS container and malformed embedded plist under independent OpenSSL
+and plist checks. It remains forensic evidence only and was not repaired,
+trusted, or installed.
+
