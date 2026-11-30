@@ -126,11 +126,12 @@ DoH routing smoke checks passed; the site, health and status routes returned
 HTTP 200. The iPhone download returned the canonical 9,873-byte profile with the
 Apple configuration MIME type and the SHA-256 listed above.
 
-Direct inert Python review now records 45 source paths, four deployment/config
-files and 123 function/module decisions. It includes the duplicate Telegram bot
-copies, media bot, archive-analysis scripts and the all-in-one payment-webhook
-server. Every indexed Python content has a focused decision, but 195 indexed
-symbols remain unreviewed; this is not full semantic completion. The public
+Direct inert Python review now records 52 source paths, four deployment/config
+files and 168 function/module decisions. It includes the duplicate Telegram bot
+copies, media bot, account databases/queues, plist patcher, archive-analysis
+scripts and the all-in-one payment-webhook server. Every indexed Python content
+has a focused decision, but 161 indexed symbols remain inventory-only; family
+dispositions are boundary classifications, not full semantic completion. The public
 [Python server review](PYTHON_SERVER_REVIEW.md) explains exclusions and useful
 ideas. No account operation or new third-party application was deployed from
 that review. Full-repository semantics, all effect visuals and physical iPhone
