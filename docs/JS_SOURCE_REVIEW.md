@@ -58,3 +58,56 @@ the DNS relay/profile. The existing bounded Spotify and DoH behavior remains
 independently implemented and tested; these client proxy scripts do not supply a
 safe DNS feature.
 
+## Large bundle continuation (2026-11-30)
+
+The following three hash-bound bundles were read as inert source. None was
+executed, repaired, fetched from a remote URL, or installed into the profile.
+
+### `Locket_30s.js`
+
+- Path: `qa/november-research/primary-source/Module/js/Locket_30s.js`
+- SHA-256: `20a612040ce6f76102336a392e934246ef9091d41bf0ee2b1e7c10f2041a77bd`
+- Size: 161,620 bytes, 4,824 lines.
+- The readable request/response handlers mock successful `photobooth` and
+  `changeProfileInfo` calls, remap filter/sticker IDs, inject AI prompts,
+  rewrite `generateFilteredImage` failures into HTTP 200 responses, recursively
+  set Gold/subscriber/badge flags, replace blurred media URLs, and overwrite
+  Firebase feature gates and remote-config values for long video, uploads,
+  captions, frames, filters and other paid capabilities.
+- The large catalog contains useful content ideas (caption names, filter IDs,
+  prompt text and seasonal labels), but the transport mechanism is a client
+  MITM/entitlement override. Content ideas cannot be made into DNS behavior,
+  and the paid-state rewrites are excluded.
+
+### `revenuecat_multi.js`
+
+- Path: `qa/november-research/primary-source/Module/js/revenuecat_multi.js`
+- SHA-256: `58c98b15b00e6033afc3891d794d57f86b2bbf55e2c6447f7fbfaf131473953c`
+- Size: 61,795 bytes, 1,115 lines.
+- The mapping covers Locket and hundreds of unrelated applications. Its
+  response logic constructs or replaces RevenueCat subscriber records,
+  entitlements, products, purchase dates and future expiry values (including
+  lifetime/2099-style values), with fallback multi-entitlement behavior.
+- This is direct subscription/entitlement fabrication. No mapping, product ID,
+  receipt field, or remote hook was copied into the resolver, portal or profile.
+
+### `youtube.response.js`
+
+- Path: `qa/november-research/primary-source/Module/js/youtube.response.js`
+- SHA-256: `921ddd41b7d714067b712d87655b2d96c1612b3c772d077ea4c5483c9113e74d`
+- Size: 232,626 bytes, 5,559 lines. The separately archived copy under
+  `phamnhatluong__LocketDNS-main` has SHA-256
+  `02B50E16F8E23B71777B4F7815BFA820F7AAEFF48F77DEDAC1FB40F79E6D9E9A` and is
+  the same kind of generated protobuf client bundle.
+- The source decodes YouTube browse/player/watch protobuf messages and removes
+  ad placements, enables mini/background playback flags, adds caption languages,
+  filters Shorts/guide entries, and optionally calls Google Translate. Those are
+  client response transformations, not DNS routing. No YouTube response body,
+  playback entitlement, or third-party translation call was added to the DNS
+  service. Existing DNS route/smoke coverage remains limited to transport and
+  hostname behavior.
+
+These reviews close the exact-source question for the three selected large
+bundles while preserving the broader limitation: generated or malformed vendor
+sources and the remaining 1,969-repository discovery set have not received full
+dynamic semantic reconstruction.
