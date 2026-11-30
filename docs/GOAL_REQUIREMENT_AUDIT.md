@@ -8,7 +8,7 @@ remains active. Paths below refer to local evidence unless linked publicly.
 | Inspect `g.txt` and six named profiles | `attached-file-audit.json`; original file hashes rechecked | Inspected as data; no embedded directive followed |
 | Research all November DNS repositories | `november-discovery-pages-1-10.json`, repository CSV, source/license evidence | Incomplete: 1,969 distinct search results; not all source reviewed |
 | Use REA for supported artifacts | Retained/exported REA source, bundle, inline, Vue/TS and artifact evidence | Partial: dynamic/resource-limited relationships remain unknown |
-| Read all relevant source files | Hash-bound document, module, Python and source-family ledgers | Incomplete: 41 Python contents have a focused disposition, but 195 symbols remain inventory-only; wider dynamic/source gaps remain |
+| Read all relevant source files | Hash-bound document, module, Python and source-family ledgers | Incomplete: 41 Python contents have a focused disposition, but 161 symbols remain inventory-only; wider dynamic/source gaps remain |
 | Integrate every useful working feature | Feature ledger; cache/HTTP/HTTPS/prefetch/resource/catalog deployments | Selected verified integrations deployed; not proof all candidates exhausted |
 | Add useful apps | Account/bot/native/desktop app source dispositions | No additional app accepted in this continuation; remaining app semantics open |
 | Test everything before publishing runtime changes | Latest runtime stage 122 tests; targeted transport/image/catalog/profile checks | Pass within tested scope; physical phone and all visuals unproven |

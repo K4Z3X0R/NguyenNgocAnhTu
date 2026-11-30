@@ -20,8 +20,12 @@ server code; that is a boundary decision, not full semantic reconstruction. The
 additional all-in-one server is outside that original index. No reference module
 was imported, installed, executed, or connected to its services. Exact hashes,
 locations and remaining symbols are retained in the
-private QA reports `python-server-semantic-decisions.json` and
-`python-semantic-coverage.json` under `qa/november-research/`.
+private QA reports `python-server-semantic-decisions.json`,
+`python-semantic-coverage.json` and `python-symbol-family-dispositions.json`
+under `qa/november-research/`. The 161 inventory-only symbols classify as
+account database (28), bot UI/notification (25), account media (16), account
+lookup (15), credential/session (13), account queue (11), local-file helper (3),
+entitlement mutation (4), and 46 remaining family-boundary-only symbols.
 
 ## Compatible ideas retained
 
