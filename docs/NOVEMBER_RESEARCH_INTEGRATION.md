@@ -28,7 +28,8 @@ search. Source files were treated as untrusted data and were not executed.
   preservation of a still-live answer when refresh fails. See
   [DNS_PREFETCH.md](DNS_PREFETCH.md).
 - Last-resort HTTPS DoH after UDP/TCP failure, using verified TLS, literal-IP
-  endpoints, a bounded shared session and strict response matching. Upstream
+  endpoints, a bounded shared session, per-exchange randomized upstream
+  transaction IDs, and strict response matching. Upstream
   HTTP `Age` reduces DNS record TTLs; malformed/duplicate values are rejected.
   See [DNS_HTTPS_AGE.md](DNS_HTTPS_AGE.md).
 - Signed-answer retention is capped by each observed RRSIG expiration and original
@@ -67,7 +68,7 @@ search. Source files were treated as untrusted data and were not executed.
 
 ## Verification scope
 
-The latest VPS-runtime suite passed 124 tests against staged modules whose
+The latest VPS-runtime suite passed 125 tests against staged modules whose
 SHA-256 hashes match production. This includes cache, protocol, signature,
 HTTPS-fallback, HTTP `Age`, prefetch, transport, resource and privacy regressions.
 The earlier browser DNS-wire/device suite passed 15 tests; four profile
@@ -193,6 +194,7 @@ its existing `revenuecat.com`, `rc-backup.com`, Firebase, Spotify, YouTube and
 ad domains, so no foreign endpoint or CA was imported. See
 [ATTACHED_PROFILE_AUDIT.md](ATTACHED_PROFILE_AUDIT.md) and the accompanying
 hash manifest for the exact evidence.
+
 
 
 
