@@ -184,3 +184,11 @@ authentication and ordinary application domains untouched. Exact suffix and
 near-miss regressions pass locally, the full suite is now 123 tests with one
 skip, and the live service returns NXDOMAIN for the selected ad hosts. This
 change does not grant a subscription or alter account/playback entitlements.
+
+
+Current post-rollout checkpoint: `mock_server.py` is SHA-256
+`26adde35534d312baaf890cbeed421d74c0c2c216b386c059574978f4f94e3a0`,
+`dns_relay.py` remains `8645dc2bf4904f4e20e5585e47744908185100f94c26eeb1d89f6c63b90ca4cf`,
+and `filter_engine.py` remains `5513aeb13adec5f1c2303ae6f4a003c7567432b7c858bed5e2d53f6c175d8753`.
+The canonical profile remains 9,873 bytes with SHA-256
+`5a460cc628c0009960dd6afdf904bb1bd50ef8c5891b913e9161979e5c65e9a2`.
