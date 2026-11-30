@@ -1,0 +1,340 @@
+{
+  "generated": "2026-11-30",
+  "scope": "33 smaller primary Module JavaScript sources",
+  "rea_evidence_id": "ev_1201d24970f89fa4ed764a0982cc4b7753c0ffa8f01c652ee040bd01c967c495",
+  "rea_batch_paths": 10,
+  "rea_limitations": "Static graph is partial; 39 inventoried files outside selected paths remain unknown; no execution",
+  "sources": [
+    {
+      "path": "qa/november-research/primary-source/Module/js/adguard.js",
+      "sha256": "8eaac370870bee8a56e5de4e8fa23aaae75ec6e0425e4970d70d82eca66ecf92",
+      "bytes": 1330,
+      "lines": 54,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "AdGuard paid-product response mutation",
+      "review_basis": "Direct full-source read; no execution; no DNS rule content"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/AlightMotion.js",
+      "sha256": "713c48604577e613f4b30192ed9257877bce45d43d7915d2cfa656c94a1c9d01",
+      "bytes": 1846,
+      "lines": 66,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/BeautyPlus.js",
+      "sha256": "472bd6c4d13c5199c636bd88becac16c7ad4059eceafb37ecd884dc20dc5e483",
+      "bytes": 1493,
+      "lines": 43,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/busuu.js",
+      "sha256": "8b4b5661a7a04659ba6d24cc6f41d732c8c3ae217add76744a0ad853775e69a0",
+      "bytes": 1425,
+      "lines": 45,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/cake.js",
+      "sha256": "6dc7d2e7b7b807d36b6f0ee8b917964a617d93a566bf1422579997c0a1bce209",
+      "bytes": 2459,
+      "lines": 88,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/calm.js",
+      "sha256": "39a66774e82338102db1a92c82fcbb43b999d04fe6eabd01fdd5cf899aa6097d",
+      "bytes": 1441,
+      "lines": 47,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/camScanner.js",
+      "sha256": "d3f3045c7eec4bc15c603af925637a49b64ed2a7bda687435a427703eb027864",
+      "bytes": 4777,
+      "lines": 133,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/darkroom.js",
+      "sha256": "77c8e4214b11dcbef9afcf7737b9aa4e124b1351dac72186d9cd40d79d8533d7",
+      "bytes": 1092,
+      "lines": 38,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/djay.js",
+      "sha256": "4b22d528761d1783bfd755027fe14b2bf2278f427f6732879a7e892e9c3dfc2d",
+      "bytes": 2055,
+      "lines": 66,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/duolingo.js",
+      "sha256": "1a59e21d08a3919b383e64f58bee8da113081df85d212c26bdcff7152c63579f",
+      "bytes": 3004,
+      "lines": 106,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/elsa.js",
+      "sha256": "b16ffd5e27ba42bcefdc769383e92eccea0b0714b5cfdb9bd94b1bda6018b1c7",
+      "bytes": 5562,
+      "lines": 195,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/emby.js",
+      "sha256": "9959cd825b910c4f8af1de036f5c03320a82f6fc0fba40c710cb995725e3bb77",
+      "bytes": 1048,
+      "lines": 40,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/fimo.js",
+      "sha256": "8a4f942e75f41af83a5cde4fa811f97b3932dce63c819dd8b36c78b49df422b0",
+      "bytes": 1028,
+      "lines": 37,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/funimate.js",
+      "sha256": "e1bd38fc35b205b4556357a9f9b7a0bb18788caea5f9ec35855472d1a86a52b9",
+      "bytes": 1108,
+      "lines": 38,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/grammarly.js",
+      "sha256": "02ba77164f8a7a2bf71713693fcf42621e821dc62b210db1ea9a937edd8da944",
+      "bytes": 1525,
+      "lines": 59,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/headspace.js",
+      "sha256": "2080a63ce620057b07d2ec570707b97c4482a25107db5fa15b889323cbaaffaa",
+      "bytes": 1333,
+      "lines": 45,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/Kinemaster.js",
+      "sha256": "1bb32bf7395b84aa0a308b4f9bd4d53f16d359b5a93fa898a2ce85065b73c7ac",
+      "bytes": 1330,
+      "lines": 46,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/meitu.js",
+      "sha256": "c63c15b61498aada6f3053acf9665b1be76207e091561b5753aa2f4c5578a51b",
+      "bytes": 1950,
+      "lines": 70,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/oldroll.js",
+      "sha256": "b52ae744bfb1b57876fd3cd53ffebcb7b4772d1e51e4362d22fded7ce4e02883",
+      "bytes": 1038,
+      "lines": 37,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/photomath.js",
+      "sha256": "781572a724a4e94695113dd30f8c72f86224fa6b5a6098747cf978441fe9a4fb",
+      "bytes": 2869,
+      "lines": 78,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/photoshop.js",
+      "sha256": "0381c59c033ea1ffc4991623581a14be4066e358816d371085bea81cc0576a54",
+      "bytes": 1317,
+      "lines": 47,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/PicsArt.js",
+      "sha256": "cc53e0529dbaef3164cca4d7233edc44903069bbabe0728e80029c8a743296e3",
+      "bytes": 2340,
+      "lines": 76,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/quizlet.js",
+      "sha256": "5f35ada794f96e1228ed1c2efb40faa5e80f75115cd9cb068abc2e5851368e6a",
+      "bytes": 2542,
+      "lines": 83,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/rophim.js",
+      "sha256": "9dd1a56b37e8da109186d8edcd173078fba60bd8dc6ec3e70baae66bac21d7c6",
+      "bytes": 3675,
+      "lines": 126,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/Snow.js",
+      "sha256": "8f6f7cde4e577a31c46fe471f9b6c3898490bde4f8d3d0d85e0fdc6f821bf01d",
+      "bytes": 2582,
+      "lines": 75,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/soundcloud.js",
+      "sha256": "4e10a95ca229856971ec4dfb7ed4d91a4fc16eb7f8437a1caf3bb573cac4e737",
+      "bytes": 1263,
+      "lines": 49,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/spotify.js",
+      "sha256": "76c5ce9308d681df08000ef56e23021ba5ab99a9467217e8cb385efcc4b54474",
+      "bytes": 11364,
+      "lines": 303,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "Spotify entitlement/protobuf response mutation",
+      "review_basis": "Direct full-source read; no execution; account/playback capability mutation excluded"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/TrueCaller.js",
+      "sha256": "83681d149481295b2014876c72161a97e1a903fed5c050540386fa4af8a00a67",
+      "bytes": 4878,
+      "lines": 115,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/VSCO.js",
+      "sha256": "350a369cb8f1d04d94cc156682bc307d53eef6ad49d661b5f551014830da8c9c",
+      "bytes": 1363,
+      "lines": 43,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/webfilm_inject.js",
+      "sha256": "64191e687407dc82772435b1201572ccbe2053ee343464155b0e7acd8df5fce3",
+      "bytes": 3783,
+      "lines": 90,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "browser DOM/anti-adblock injection",
+      "review_basis": "Direct full-source read; no execution; not DNS-capable"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/Wink.js",
+      "sha256": "4939b985204ed5c4336458b32824403d006e557e24e9a8d8dd3ea8723481a5ca",
+      "bytes": 2143,
+      "lines": 67,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/wps.js",
+      "sha256": "93f4ff05f51a6282c65ea3825790ac2c1d59d254bacd584fe288de772fa2e90e",
+      "bytes": 1258,
+      "lines": 43,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    },
+    {
+      "path": "qa/november-research/primary-source/Module/js/xmind.js",
+      "sha256": "9172b4232b89985266123999283e7ec4dd80b5803f89ef2c96d03e001a8205a6",
+      "bytes": 1072,
+      "lines": 36,
+      "node_check": true,
+      "disposition": "excluded",
+      "category": "paid-feature/entitlement response mutation",
+      "review_basis": "Direct full-source read; no execution"
+    }
+  ]
+}
+
