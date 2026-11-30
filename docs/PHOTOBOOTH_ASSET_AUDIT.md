@@ -46,6 +46,8 @@ known icon resources are picker artwork, not the missing compositing frames.
 No replacement frame was fabricated, inferred from an icon, or copied from a
 different effect. The nine entries remain explicitly flagged as unproven and are
 not advertised as visually complete. The probe evidence is retained locally in
-`qa/november-research/photobooth-asset-path-probe.json`; no network asset was
-published or installed.
+`qa/november-research/photobooth-asset-path-probe.json`, and the consolidated
+hash/source inventory is in
+`qa/november-research/photobooth-source-evidence-20261130.json`; no network
+asset was published or installed.
 
