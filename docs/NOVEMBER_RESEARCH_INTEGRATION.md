@@ -149,3 +149,11 @@ returned HTTP 404. Picker icons are present but are not compositing frames, so
 no replacement was fabricated or deployed. See
 [PHOTOBOOTH_ASSET_AUDIT.md](PHOTOBOOTH_ASSET_AUDIT.md).
 
+The previously unavailable pinned JavaScript source
+`dinhvankhoii__LocketGold_DVK/dvk-script-023.js` was also read directly. Its
+hash-bound source is truncated and fails both REA and Node syntax parsing, but
+the readable body clearly fabricates Gold/premium/filter/sticker state, rewrites
+error responses as success, stores VIP identity and calls a mutable worker. It
+was excluded as entitlement/proxy mutation; see
+[JS_SOURCE_REVIEW.md](JS_SOURCE_REVIEW.md).
+
