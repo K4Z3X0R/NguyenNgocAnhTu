@@ -54,6 +54,10 @@ search. Source files were treated as untrusted data and were not executed.
   client address, 4,096 tracked clients, idle pruning, and honest HTTP 429
   responses with `Retry-After`. Query names, transaction IDs and credentials are
   not retained by the limiter. See [DOH_CLIENT_LIMITER.md](DOH_CLIENT_LIMITER.md).
+- Local sinkhole suffixes now pass a safety guard adapted independently from
+  the reviewed Technitium blocklist builder: bare TLDs, special-use names,
+  malformed labels and duplicates are rejected before matching. No remote
+  blocklist feed is fetched or added. See [SINKHOLE_SAFETY_REVIEW.md](SINKHOLE_SAFETY_REVIEW.md).
 
 ## Reviewed but not imported
 
@@ -72,7 +76,7 @@ search. Source files were treated as untrusted data and were not executed.
 
 ## Verification scope
 
-The latest VPS-runtime suite passed 128 tests against staged modules whose
+The latest VPS-runtime suite passed 131 tests against staged modules whose
 SHA-256 hashes match production. This includes cache, protocol, signature,
 HTTPS-fallback, HTTP `Age`, prefetch, transport, resource and privacy regressions.
 The earlier browser DNS-wire/device suite passed 15 tests; four profile
