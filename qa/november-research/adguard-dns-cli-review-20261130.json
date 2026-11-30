@@ -1,0 +1,64 @@
+{
+  "repository": "AdguardTeam/AdGuardDNSCLI",
+  "revision": "91fb13cebed680e4df185122d0eeb1e200cfef0d",
+  "review_date": "2026-11-30",
+  "files_reviewed": [
+    {
+      "path": "README.md",
+      "sha": "15dbaef7bf2570cfdf289dd02b89a401234534da",
+      "scope": "deployment, service lifecycle, supported platforms"
+    },
+    {
+      "path": "config.dist.yaml",
+      "sha": "d65a0b26c0a2aa8705b8df7a8679eae910035acd",
+      "scope": "cache, pending-request coalescing, bootstrap/upstream/fallback timeouts, split routing"
+    },
+    {
+      "path": "go.mod",
+      "sha": "3dbf423eeddc569332d02470f2ecbc6afde4dfd8",
+      "scope": "dependency and toolchain inventory"
+    },
+    {
+      "path": "LICENSE",
+      "sha": "d70541e87dff7aeb015dfafba7f9f0616d4086fe",
+      "scope": "license presence"
+    }
+  ],
+  "observed_ideas": [
+    "bounded common and per-client cache configuration",
+    "single-flight pending_requests to mitigate duplicate simultaneous requests",
+    "separate bootstrap, upstream and fallback timeout settings",
+    "client/question split routing and local/private upstream groups",
+    "service lifecycle and cross-platform installation guidance"
+  ],
+  "integration_decisions": [
+    {
+      "idea": "cache bounds",
+      "decision": "already-covered",
+      "evidence": "DNS relay has bounded TTL/byte LRU and expiry accounting"
+    },
+    {
+      "idea": "pending_requests",
+      "decision": "already-covered",
+      "evidence": "DNS relay coalesces identical questions with bounded in-flight/pending capacity"
+    },
+    {
+      "idea": "timeouts and fallback",
+      "decision": "already-covered",
+      "evidence": "DNS relay has explicit UDP/TCP/HTTPS budgets and last-resort verified DoH fallback"
+    },
+    {
+      "idea": "split routing",
+      "decision": "already-covered-or-out-of-scope",
+      "evidence": "current public profile and service contract use the existing Singapore DoH endpoint; no alternate local resolver stack imported"
+    },
+    {
+      "idea": "service installer",
+      "decision": "excluded",
+      "evidence": "production is managed by existing systemd/nginx services; importing a Go daemon would change deployment contract"
+    }
+  ],
+  "safety": "README/config/dependency text was treated as untrusted reference data; no source was executed, built, installed or copied; no credentials, remote endpoints or private material were imported",
+  "conclusion": "No additional production code was required from this candidate; all compatible behaviors are already independently implemented and tested."
+}
+
