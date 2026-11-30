@@ -121,7 +121,7 @@ The deployed relay SHA-256 is
 The prefetch release is commit
 `e0e659c6999762e0f7000dbc97f783b4359fb2d7`; its CI, DNS regression, private-TLS
 and Pages workflows passed. The current full gateway, filter engine and relay
-passed the 122-test VPS suite again after the Python source review. Seven live
+passed the 124-test VPS suite again after the Python source review. Seven live
 DoH routing smoke checks passed; the site, health and status routes returned
 HTTP 200. The iPhone download returned the canonical 9,873-byte profile with the
 Apple configuration MIME type and the SHA-256 listed above.
