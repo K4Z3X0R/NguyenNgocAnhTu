@@ -1,0 +1,37 @@
+{
+  "repository": "hagezi/dns-blocklists",
+  "revision": "7887f7e777b1e8ca7a32303ac4b198c705262d5c",
+  "source_commit_date": "2026-11-30T00:05:27Z",
+  "license": "GPL-3.0",
+  "source_file": {
+    "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.medium.txt",
+    "sha256": "7feaf4fe6ae7ba35985e58e757636dc19353c3230a2a08699e124765498dde81",
+    "bytes": 8748444,
+    "lines": 428635,
+    "syntax": "Domains Wildcard (without subdomains)",
+    "entries": 428623,
+    "unique_entries": 428623,
+    "malformed_entries": 0,
+    "expires": "8 hours"
+  },
+  "observed_features": [
+    "threat-intelligence feed",
+    "wildcard domain syntax",
+    "explicit expiry/update metadata",
+    "large 428k-domain snapshot",
+    "separate tiers and formats documented in README"
+  ],
+  "integration_decision": {
+    "status": "excluded-from-production-for-now",
+    "reasons": [
+      "current sinkhole is bounded local reviewed suffixes, not a 428k feed engine",
+      "freshness requires an expiry/update pipeline; static import would become stale",
+      "wildcard/TIF semantics need explicit parent/subdomain matching and allowlist policy",
+      "GPLv3 source/license and upstream source terms need deliberate redistribution review",
+      "large aggressive feed increases false-positive and memory risk on the 1.6 GiB-free VPS"
+    ],
+    "next_safe_shape": "If adopted later, add a separately versioned, byte-bounded, expiry-aware local feed with allowlist, snapshot hash, dry-run metrics and rollback; do not fetch or broaden rules from the DNS request path."
+  },
+  "safety": "No feed was written into production, no remote list was scheduled, and no source code or third-party data was copied into the resolver."
+}
+
