@@ -73,6 +73,10 @@ class DNSHTTPSFallbackTests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotIn('Cookie', seen[0]['headers'])
                 self.assertIs(relay.doh_session.connector._ssl, True)
                 self.assertFalse(relay.doh_session.trust_env)
+                self.assertEqual(relay.doh_session.timeout.total, 2.0)
+                self.assertEqual(relay.doh_session.timeout.connect, 2.0)
+                self.assertEqual(relay.doh_session.timeout.sock_connect, 2.0)
+                self.assertEqual(relay.doh_session.timeout.sock_read, 2.0)
             finally:
                 await relay.close()
         self.assertTrue(relay.doh_session.closed)
