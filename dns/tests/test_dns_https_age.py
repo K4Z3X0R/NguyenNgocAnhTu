@@ -13,11 +13,12 @@ from dns_relay import DNSRelay
 
 class DNSHTTPSAgeTests(unittest.IsolatedAsyncioTestCase):
     async def upstream(self, query, age=None):
-        answer = dns.message.make_response(query)
-        answer.answer.append(dns.rrset.from_text(query.question[0].name, 600, 'IN', 'A', '192.0.2.1'))
-        answer.authority.append(dns.rrset.from_text('example.', 400, 'IN', 'NS', 'ns.example.'))
-        answer.additional.append(dns.rrset.from_text('ns.example.', 100, 'IN', 'A', '192.0.2.2'))
         async def handler(request):
+            incoming = dns.message.from_wire(await request.read())
+            answer = dns.message.make_response(incoming)
+            answer.answer.append(dns.rrset.from_text(incoming.question[0].name, 600, 'IN', 'A', '192.0.2.1'))
+            answer.authority.append(dns.rrset.from_text('example.', 400, 'IN', 'NS', 'ns.example.'))
+            answer.additional.append(dns.rrset.from_text('ns.example.', 100, 'IN', 'A', '192.0.2.2'))
             headers = {} if age is None else {'Age': age}
             return web.Response(body=answer.to_wire(), headers=headers, content_type='application/dns-message')
         app = web.Application()
@@ -82,11 +83,12 @@ class DNSHTTPSAgeTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_negative_soa_minimum_is_aged_before_negative_cache(self):
         query = dns.message.make_query('missing.example.', 'A')
-        answer = dns.message.make_response(query)
-        answer.set_rcode(dns.rcode.NXDOMAIN)
-        answer.authority.append(dns.rrset.from_text('example.', 400, 'IN', 'SOA',
-            'ns.example. hostmaster.example. 1 3600 600 86400 60'))
         async def handler(request):
+            incoming = dns.message.from_wire(await request.read())
+            answer = dns.message.make_response(incoming)
+            answer.set_rcode(dns.rcode.NXDOMAIN)
+            answer.authority.append(dns.rrset.from_text('example.', 400, 'IN', 'SOA',
+                'ns.example. hostmaster.example. 1 3600 600 86400 60'))
             return web.Response(body=answer.to_wire(), headers={'Age': '50'}, content_type='application/dns-message')
         app = web.Application()
         app.router.add_post('/dns-query', handler)
@@ -122,3 +124,4 @@ class DNSHTTPSAgeTests(unittest.IsolatedAsyncioTestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
