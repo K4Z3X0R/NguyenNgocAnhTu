@@ -24,8 +24,11 @@ private QA reports `python-server-semantic-decisions.json`,
 `python-semantic-coverage.json` and `python-symbol-family-dispositions.json`
 under `qa/november-research/`. The 161 inventory-only symbols classify as
 account database (28), bot UI/notification (25), account media (16), account
-lookup (15), credential/session (13), account queue (11), local-file helper (3),
-entitlement mutation (4), and 46 remaining family-boundary-only symbols.
+lookup (15), credential/session (13), account queue (11), account service helpers
+(7), account bot UI (9), local GUI event helpers (4), legacy DNS helpers (3),
+legacy HTTP/listener helpers (6), Telegram health/log helpers (6), local-file helpers
+(3), entitlement mutation (4), and remaining account/archive helpers. These are
+static boundary classifications, not dynamic semantic completion.
 
 ## Compatible ideas retained
 
