@@ -171,3 +171,16 @@ they were excluded. The YouTube bundle is a protobuf response transformer for
 ad removal, background playback, captions and Shorts filtering; those are
 client behaviors and cannot be represented by the DNS profile. No bundle was
 executed, fetched from a mutable remote script, or copied into production.
+
+
+The smaller primary JavaScript audit then covered the remaining 33 source files
+by exact hash. All 37 primary Module JavaScript files pass Node syntax checking.
+The only useful compatible idea found in that group was ad-network hostname
+classification from `Ads.list`; subscription, receipt, Spotify entitlement and
+browser DOM mutations were excluded. The resolver now sinkholes only a bounded
+set of clearly ad-serving suffixes (for example AppLovin, Unity Ads, IronSource,
+Vungle, Chartboost and Google adservice) and leaves measurement, crash,
+authentication and ordinary application domains untouched. Exact suffix and
+near-miss regressions pass locally, the full suite is now 123 tests with one
+skip, and the live service returns NXDOMAIN for the selected ad hosts. This
+change does not grant a subscription or alter account/playback entitlements.
