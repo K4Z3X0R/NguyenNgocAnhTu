@@ -111,3 +111,20 @@ These reviews close the exact-source question for the three selected large
 bundles while preserving the broader limitation: generated or malformed vendor
 sources and the remaining 1,969-repository discovery set have not received full
 dynamic semantic reconstruction.
+
+
+## Smaller primary JavaScript audit
+
+The remaining 33 small files in `qa/november-research/primary-source/Module/js`
+were read as complete source and all 37 files in that directory pass Node
+syntax checking. Their exact hashes and dispositions are recorded in
+[`primary-js-small-source-audit-20261130.json`](../qa/november-research/primary-js-small-source-audit-20261130.json).
+
+The 33 files are excluded for one of three explicit reasons: paid-feature,
+subscription, receipt, balance or account-entitlement response mutation;
+Spotify capability/protobuf mutation; or browser DOM/anti-adblock injection.
+The selected REA batch produced evidence
+`ev_1201d24970f89fa4ed764a0982cc4b7753c0ffa8f01c652ee040bd01c967c495` with
+10 parsed sources, zero parse failures and 1,377 semantic unknowns. REA still
+reports 39 inventoried files outside that selected batch; static analysis is
+evidence of source structure, not proof of runtime behavior.
