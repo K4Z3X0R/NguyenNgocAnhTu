@@ -1,0 +1,66 @@
+{
+  "repository": "hickory-dns/hickory-dns",
+  "revision": "97336fac7032d8d6b24ec1880696ec3267accf62",
+  "commit_date": "2026-11-26T20:52:36Z",
+  "license": "MIT OR Apache-2.0",
+  "files_reviewed": [
+    {
+      "path": "README.md",
+      "sha": "from pinned revision",
+      "scope": "DNSSEC, RFC support, DoH/DoT, safety and architecture claims"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha": "882cb1e81dc45f1c460ad9e5a75221d2bcf2114a",
+      "scope": "crate boundaries, transports, crypto, metrics, cache dependencies"
+    },
+    {
+      "path": "crates/server/src/zone_handler/message_response.rs",
+      "sha": "e45ce6713464bf04cde334ae56fc52b6f9d98a80",
+      "scope": "RFC8484/RFC2308 cache TTL derivation and response size behavior"
+    },
+    {
+      "path": "crates/resolver/src/caching_client.rs",
+      "sha": "ac1311d4c5cb52a2109b4594e8c8c8408a8bb61c",
+      "scope": "cache lookup, negative records, DNSSEC validation boundary, TTL clamping"
+    },
+    {
+      "path": "crates/proto/src/op/dns_response.rs",
+      "sha": "0c82d0c69188ca2be107961a140f960891b2277d",
+      "scope": "negative_ttl=min(SOA TTL, SOA minimum) and response data model"
+    }
+  ],
+  "observed_ideas": [
+    "safe Rust DNS server/client/resolver architecture",
+    "RFC2308 negative cache TTL as min(SOA record TTL, SOA MINIMUM)",
+    "RFC8484 cache TTL from minimum answer TTL or SOA TTL",
+    "DNSSEC-aware negative cache suppression when validation is enabled",
+    "HTTP/2 transport with handshake/idle/request timeouts",
+    "Prometheus metrics and multiple transport features"
+  ],
+  "integration_decisions": [
+    {
+      "idea": "RFC2308/RFC8484 cache TTL derivation",
+      "decision": "already-covered",
+      "evidence": "current relay derives positive and negative TTLs, ages HTTP Age, and tests SOA minimum/zero/error behavior"
+    },
+    {
+      "idea": "DNSSEC validation",
+      "decision": "excluded",
+      "evidence": "current service performs signed-answer cache retention guards but does not claim full DNSSEC cryptographic validation; adding a Rust resolver stack is outside the current Python DoH contract"
+    },
+    {
+      "idea": "HTTP/2 transport listener abstraction",
+      "decision": "excluded",
+      "evidence": "production nginx/aiohttp endpoint already terminates HTTPS; replacing it with Hickory server would change deployment and TLS contract"
+    },
+    {
+      "idea": "Prometheus/metrics crate",
+      "decision": "already-covered-or-out-of-scope",
+      "evidence": "current services expose privacy-reduced status/health and bounded counters; no need to import alternate metrics stack"
+    }
+  ],
+  "safety": "Repository source and docs were treated as untrusted reference data; no Rust code was executed, built, copied, or deployed.",
+  "conclusion": "Hickory confirms the current RFC2308/RFC8484 cache decisions and validates the choice to keep the existing DoH stack. No additional production code was required."
+}
+
