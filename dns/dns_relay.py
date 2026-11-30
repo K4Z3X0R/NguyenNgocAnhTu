@@ -107,7 +107,12 @@ class DNSRelay:
         if self.doh_session is None or self.doh_session.closed:
             self.doh_session = ClientSession(
                 connector=TCPConnector(ssl=True, limit=8, limit_per_host=8),
-                cookie_jar=DummyCookieJar(), timeout=ClientTimeout(total=2.0),
+                cookie_jar=DummyCookieJar(),
+                # Bound connection/TLS establishment separately from response
+                # reads. A peer that accepts TCP but stalls during the TLS
+                # handshake must not consume the whole upstream budget.
+                timeout=ClientTimeout(total=2.0, connect=2.0, sock_connect=2.0,
+                                      sock_read=2.0),
                 trust_env=False,
             )
         async with self.doh_session.post(
