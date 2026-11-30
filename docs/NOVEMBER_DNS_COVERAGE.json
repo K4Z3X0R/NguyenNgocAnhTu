@@ -1,0 +1,33 @@
+{
+  "created": "2026-11-30",
+  "discovery_rows": 1969,
+  "distinct_repositories": 1969,
+  "discovery_csv_sha256": "68f94375d410ae43d944c503a3e4c20bd2b6c519adcdf2a70832d290ca80a214",
+  "direct_reviewed_unique_repositories": 23,
+  "metadata_only_repositories": 1946,
+  "primary_mature_review_candidates": 15,
+  "secondary_resolver_candidates": 8,
+  "secondary_reviewed_diffs": 7,
+  "integrated": [
+    "independent DoH connection/TLS/read timeout"
+  ],
+  "already_covered": [
+    "byte-bounded cache",
+    "TTL/RRSIG guards",
+    "prefetch",
+    "request coalescing",
+    "zero-TTL no-store",
+    "65,535-byte DoH limits",
+    "GET query-only parsing"
+  ],
+  "excluded": [
+    "serve-expired/stale-answer mode",
+    "nftset kernel side effects",
+    "alternate DNS stacks",
+    "cross-mode DNSSEC cache sharing without a validation contract"
+  ],
+  "limits": [
+    "Counts do not prove semantic review of metadata-only repositories.",
+    "Source code from reference repositories was not executed or copied into production."
+  ]
+}
