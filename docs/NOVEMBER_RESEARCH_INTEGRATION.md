@@ -192,3 +192,14 @@ Current post-rollout checkpoint: `mock_server.py` is SHA-256
 and `filter_engine.py` remains `5513aeb13adec5f1c2303ae6f4a003c7567432b7c858bed5e2d53f6c175d8753`.
 The canonical profile remains 9,873 bytes with SHA-256
 `5a460cc628c0009960dd6afdf904bb1bd50ef8c5891b913e9161979e5c65e9a2`.
+
+
+The six supplied mobileconfig files and `g.txt` were audited by hash and
+container type. Five profiles are CMS DER containers whose payload bytes pass
+OpenSSL CMS integrity verification with `-noverify`; one is an unsigned XML
+plist. Their endpoints, embedded CAs and scopes are reference evidence only.
+The canonical profile already covers the compatible owned namespaces through
+its existing `revenuecat.com`, `rc-backup.com`, Firebase, Spotify, YouTube and
+ad domains, so no foreign endpoint or CA was imported. See
+[ATTACHED_PROFILE_AUDIT.md](ATTACHED_PROFILE_AUDIT.md) and the accompanying
+hash manifest for the exact evidence.
