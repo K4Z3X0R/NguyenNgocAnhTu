@@ -15,7 +15,7 @@ remains active. Paths below refer to local evidence unless linked publicly.
 | Update user's DNS/VPS | Production relay/backend/filter hashes, backup/deployment reports, live DoH smoke | Deployed and active; no new runtime change in this review continuation |
 | Keep canonical `LocketGold_AnhTu_Ultra_VIP.mobileconfig` | CMS verification, byte/hash equality and Apple MIME | Verified 9,873 bytes, SHA-256 `5a460cc628c0009960dd6afdf904bb1bd50ef8c5891b913e9161979e5c65e9a2` |
 | Publish to user's website | Public root/health/status/profile requests, live route smoke | Current web/profile served successfully |
-| Update public GitHub | Latest review commit `20bca0d642840e53f3b796af5b510783e055b0b2`; CI, Private TLS and Pages success | Source/review updates published and verified |
+| Update public GitHub | Latest review commit `7b7736509d5dcefed33905695094d16570539f5a`; CI, Private TLS and Pages success | Source/review updates published and verified |
 | Use GitHub if VPS full | VPS has approximately 1.6 GiB free; approved public docs/source published | Space contingency not triggered; private data stays local/private |
 
 No amount of passing relay tests proves complete semantic review of the search
