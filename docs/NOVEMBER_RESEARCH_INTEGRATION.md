@@ -174,8 +174,7 @@ browser DOM mutations were excluded. The resolver now sinkholes only a bounded
 set of clearly ad-serving suffixes (for example AppLovin, Unity Ads, IronSource,
 Vungle, Chartboost and Google adservice) and leaves measurement, crash,
 authentication and ordinary application domains untouched. Exact suffix and
-near-miss regressions pass locally, the full suite is now 123 tests with one
-skip, and the live service returns NXDOMAIN for the selected ad hosts. This
+near-miss regressions pass locally, the full suite is now 124 tests with one\nskip, and the live service returns NXDOMAIN for the selected ad hosts. This
 change does not grant a subscription or alter account/playback entitlements.
 
 Current post-rollout checkpoint: `mock_server.py` is SHA-256
@@ -195,7 +194,7 @@ ad domains, so no foreign endpoint or CA was imported. See
 [ATTACHED_PROFILE_AUDIT.md](ATTACHED_PROFILE_AUDIT.md) and the accompanying
 hash manifest for the exact evidence.
 
-## Cache policy follow-up
 
-A bounded follow-up reviewed November commits for SmartDNS, Blocky, AdGuard dnsproxy, Routedns and Unbound. SmartDNS serve-expired and nftset changes were excluded because they would serve expired data or mutate Linux kernel sets outside the current DoH contract. AdGuard byte-cache work and Routedns connection-timeout work are already covered independently by the bounded byte cache and explicit DoH connection/TLS/read budgets. Blocky's zero-TTL DoH max-age behavior is covered by the current `lifetime <= 0` `no-store` policy; a new explicit regression covers forwarded zero-TTL GET responses. The focused cache-policy suite passes 7 tests and the full local suite passes 124 tests with one skip. No runtime code or profile bytes changed in this follow-up.
+
+
 
