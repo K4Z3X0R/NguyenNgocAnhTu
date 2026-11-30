@@ -1,0 +1,67 @@
+{
+  "repository": "M-Abozaid/esp32-c3-adblock",
+  "revision": "e3bd0be43f5f4c23b5c6490f259806f8e897d90b",
+  "commit_date": "2026-11-06T08:24:59Z",
+  "license": "MIT",
+  "files_reviewed": [
+    {
+      "path": "README.md",
+      "sha": "5cb95997d9ea3f8b10e84a6e5d932e287b53cabe",
+      "scope": "40-bit flash hash index, collision math, OTA/storage tradeoffs, security and update behavior"
+    },
+    {
+      "path": "tools/build_blocklist.py",
+      "sha": "40c22576d0058273cd65f7b600ea741ef8d42c5c",
+      "scope": "input parsing, allowlist, unsupported syntax, FNV truncation, collision reporting, fail-closed download behavior"
+    },
+    {
+      "path": "partitions.csv",
+      "sha": "af008e244e0b9cf4c77620742fb165fb9a82af97",
+      "scope": "dual OTA and LittleFS capacity limits"
+    },
+    {
+      "path": "platformio.ini",
+      "sha": "05b4e59320b4adbd600536bcaba4056e3e34504d",
+      "scope": "pinned build platform and target environments"
+    },
+    {
+      "path": "LICENSE",
+      "sha": "48f037bee127a92fbbc38a98fff7737ae0f2b8f0",
+      "scope": "license"
+    }
+  ],
+  "observed_ideas": [
+    "fixed 40-bit FNV-1a hashes sorted in flash",
+    "parent-suffix matching with binary search",
+    "allowlist exact removal and unsupported-rule skip accounting",
+    "fail-closed source download unless --allow-missing",
+    "weekly release and validated blocklist replacement",
+    "explicit OTA/storage budget and collision reporting",
+    "LAN dashboard authentication for state-changing endpoints"
+  ],
+  "integration_decisions": [
+    {
+      "idea": "40-bit hash index",
+      "decision": "excluded-from-current-runtime",
+      "evidence": "current suffix sinkhole has a small reviewed set; a hash table provides no benefit and would add collision semantics"
+    },
+    {
+      "idea": "parser/allowlist/fail-closed updater",
+      "decision": "design-reference-only",
+      "evidence": "HaGeZi feed adoption requires a separate expiry-aware feed pipeline; current runtime intentionally does not fetch remote blocklists"
+    },
+    {
+      "idea": "weekly release/validated replacement",
+      "decision": "design-reference-only",
+      "evidence": "could be useful for a future versioned feed service, but no feed is authorized or staged"
+    },
+    {
+      "idea": "OTA/dashboard auth",
+      "decision": "out-of-scope",
+      "evidence": "current VPS is managed by systemd/nginx and profile distribution; no ESP32 hardware target exists"
+    }
+  ],
+  "safety": "No firmware, source code, remote feed or credentials were executed, copied or deployed. The source was treated as untrusted reference data.",
+  "conclusion": "This candidate validates the design of a future bounded hash-feed pipeline, but current DNS should keep its small reviewed suffix set until a feed lifecycle and allowlist policy are implemented."
+}
+
