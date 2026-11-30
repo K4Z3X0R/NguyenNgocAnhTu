@@ -163,3 +163,11 @@ subscribers and fabricates future entitlement fields. Both are excluded as
 subscription mutation; no remote script or client hook was executed. Details
 and exact hashes are in [JS_SOURCE_REVIEW.md](JS_SOURCE_REVIEW.md).
 
+
+The large-bundle continuation also read `Locket_30s.js`, `revenuecat_multi.js`
+and `youtube.response.js` by exact hash. The first two fabricate or override
+Locket/RevenueCat paid state, profile badges, media access and feature gates;
+they were excluded. The YouTube bundle is a protobuf response transformer for
+ad removal, background playback, captions and Shorts filtering; those are
+client behaviors and cannot be represented by the DNS profile. No bundle was
+executed, fetched from a mutable remote script, or copied into production.
