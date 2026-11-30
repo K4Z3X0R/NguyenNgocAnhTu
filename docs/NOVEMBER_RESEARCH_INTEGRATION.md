@@ -143,3 +143,9 @@ truncated CMS container and malformed embedded plist under independent OpenSSL
 and plist checks. It remains forensic evidence only and was not repaired,
 trusted, or installed.
 
+The nine Photobooth entries whose configured frame is a transparent 1×1 asset
+were also checked against 63 bounded public path candidates; every candidate
+returned HTTP 404. Picker icons are present but are not compositing frames, so
+no replacement was fabricated or deployed. See
+[PHOTOBOOTH_ASSET_AUDIT.md](PHOTOBOOTH_ASSET_AUDIT.md).
+
