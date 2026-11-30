@@ -23,6 +23,14 @@ search. Source files were treated as untrusted data and were not executed.
   wire limits, including chunked and compressed request limits.
 - Bounded TTL/byte cache and request coalescing with a separate in-flight limit;
   cache entries age their TTLs and oversized replies are never retained.
+- Bounded prefetch for eligible cache entries near expiry: at most four
+  background refreshes, shared pending capacity, one attempt per entry, and
+  preservation of a still-live answer when refresh fails. See
+  [DNS_PREFETCH.md](DNS_PREFETCH.md).
+- Last-resort HTTPS DoH after UDP/TCP failure, using verified TLS, literal-IP
+  endpoints, a bounded shared session and strict response matching. Upstream
+  HTTP `Age` reduces DNS record TTLs; malformed/duplicate values are rejected.
+  See [DNS_HTTPS_AGE.md](DNS_HTTPS_AGE.md).
 - Signed-answer retention is capped by each observed RRSIG expiration and original
   TTL. Cache hits recheck wall-clock expiry and cannot advertise a longer TTL than
   the remaining entry/signature lifetime. Five targeted regressions reproduce the
@@ -59,9 +67,11 @@ search. Source files were treated as untrusted data and were not executed.
 
 ## Verification scope
 
-The final VPS-runtime suite passed 102 tests, including five signed-cache
-cases, six DoH freshness/EDNS cases, and two CloudFunctions transport cases. The browser DNS-wire/device suite passed 15 tests. Four profile regressions
-also passed independently. The release was checked with profile/CMS parsing,
+The latest VPS-runtime suite passed 122 tests against staged modules whose
+SHA-256 hashes match production. This includes cache, protocol, signature,
+HTTPS-fallback, HTTP `Age`, prefetch, transport, resource and privacy regressions.
+The earlier browser DNS-wire/device suite passed 15 tests; four profile
+regressions also passed independently. The release was checked with profile/CMS parsing,
 local staged backend smoke tests, public HTTPS/DoH probes, route and MIME checks,
 and byte-equality checks across the canonical, `dist`, deployment, and web copies.
 The remaining evidence limits are physical iPhone installation/playback feedback,
@@ -103,3 +113,22 @@ The review remains bounded: metadata discovery found 1,969 distinct November rep
 An upstream transport failure now returns a sanitized `502 UNAVAILABLE` error with `Cache-Control: no-store`, replacing the fabricated HTTP 200 success. Genuine upstream application responses, including 403, are preserved. No mutation request is replayed. Two actual-router regressions cover transport failure/log privacy and application failure passthrough; the full 102-test VPS suite and stage/loopback/public smoke passed before deployment.
 
 The deployed backend SHA-256 changed from `ad91899a26c011987a5c34ad0f85a18e747750869cd4ccc9d9593f5644d27b4a` to `753ab3360a1f5489dc635bf0fbb5f6d2a7d3c638aec48d213dc6354b528639a3`. The exact change is in `dns/patches/cloudfunctions-error-deployed.patch`. Integration tests require the separately deployed full gateway and live in `dns/integration/`; they are not part of the standalone relay CI. The profile bytes remain unchanged.
+
+## Latest production checkpoint
+
+The deployed relay SHA-256 is
+`8645dc2bf4904f4e20e5585e47744908185100f94c26eeb1d89f6c63b90ca4cf`.
+The prefetch release is commit
+`e0e659c6999762e0f7000dbc97f783b4359fb2d7`; its CI, DNS regression, private-TLS
+and Pages workflows passed. The current full gateway, filter engine and relay
+passed the 122-test VPS suite again after the Python source review. Seven live
+DoH routing smoke checks passed; the site, health and status routes returned
+HTTP 200. The iPhone download returned the canonical 9,873-byte profile with the
+Apple configuration MIME type and the SHA-256 listed above.
+
+Direct inert Python review now records 11 source files, four deployment/config
+files and 58 function/class decisions. The public
+[Python server review](PYTHON_SERVER_REVIEW.md) explains exclusions and useful
+ideas. No account operation or new third-party application was deployed from
+that review. Full-repository semantics, all effect visuals and physical iPhone
+installation/playback remain unresolved; the overall research goal is active.
