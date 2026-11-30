@@ -1,0 +1,60 @@
+{
+  "generated": "2026-11-30",
+  "files": [
+    {
+      "name": "Vandunggold.mobileconfig",
+      "bytes": 5989,
+      "sha256": "214bffdc410b5bf10d4a4e4cc10a1acc8628d9a8d198c277682e44f9b6bfcabc",
+      "container": "XML plist",
+      "verification": "unsigned"
+    },
+    {
+      "name": "locketfreesever1.mobileconfig",
+      "bytes": 10431,
+      "sha256": "3ca1163ca12581c0a109c64e27d3222ffb07f058faa0d8e2dc84645fe75641f0",
+      "container": "CMS DER",
+      "verification": "CMS integrity verified with -noverify"
+    },
+    {
+      "name": "locketfreesever2.mobileconfig",
+      "bytes": 5396,
+      "sha256": "9a1e71724dedfeb03271f35e58f356e45c7126b495968f2dd602824e844997bf",
+      "container": "CMS DER",
+      "verification": "CMS integrity verified with -noverify"
+    },
+    {
+      "name": "locketfreesever3.mobileconfig",
+      "bytes": 13377,
+      "sha256": "f395edb95c5cca8d7844414ccd0a2fb86af4bc7da252a5d10349358031f8d8a5",
+      "container": "CMS DER",
+      "verification": "CMS integrity verified with -noverify"
+    },
+    {
+      "name": "locketfreesever5.mobileconfig",
+      "bytes": 5315,
+      "sha256": "77d05336dfef77753cc56c2c4e1daa3069f5091bdfcb50753bb3d32972250738",
+      "container": "CMS DER",
+      "verification": "CMS integrity verified with -noverify"
+    },
+    {
+      "name": "UpLocket_nguyenngocanhtu.mobileconfig",
+      "bytes": 10672,
+      "sha256": "636bbf070fd66ba5d22c363002f0a1110412ab24863fc4f19d3895936fcaef4b",
+      "container": "CMS DER",
+      "verification": "CMS integrity verified with -noverify"
+    }
+  ],
+  "g_txt": {
+    "bytes": 54241,
+    "lines": 2297,
+    "sha256": "62db04c8c9062ed0d9f9a5f6c07cbd67842159dda3513fcfec6985a236ebbbe8",
+    "classification": "checklist-data-only",
+    "canonical_profile_sha256": "5a460cc628c0009960dd6afdf904bb1bd50ef8c5891b913e9161979e5c65e9a2"
+  },
+  "limits": [
+    "CMS -noverify is integrity-only, not trust verification",
+    "No foreign endpoint/CA imported",
+    "No physical iPhone installation/playback test"
+  ]
+}
+
