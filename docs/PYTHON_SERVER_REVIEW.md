@@ -6,16 +6,17 @@ the repositories are current upstream or that every behavior was exercised.
 
 ## Scope
 
-The focused review records 78 function/class decisions across 17 Python paths
-(14 distinct contents), plus four deployment/configuration files. Duplicate
-copies retain their occurrence paths and are matched by SHA-256. A decision on
-one function does not establish full review of every function in that file.
+The focused review records 123 function/class or module decisions across 45
+Python paths, plus four deployment/configuration files. Duplicate copies retain
+their occurrence paths and are matched by SHA-256. A decision on one function
+does not establish full review of every function in that file.
 
 The original inert Python index contains 41 distinct contents / 10,434 lines.
-Thirteen indexed contents now have focused manual decisions; 28 retain AST-only
-coverage. The additional all-in-one server is outside that original index.
-No reference module was imported, installed, executed, or connected to its
-services. Exact hashes, locations and remaining symbols are retained in the
+Every one of the 41 indexed contents now has at least one focused decision, but
+195 symbols remain inventory-only and only 21 contents have decisions covering all
+their indexed symbols. The additional all-in-one server is outside that original
+index. No reference module was imported, installed, executed, or connected to
+its services. Exact hashes, locations and remaining symbols are retained in the
 private QA reports `python-server-semantic-decisions.json` and
 `python-semantic-coverage.json` under `qa/november-research/`.
 
