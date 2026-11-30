@@ -200,4 +200,7 @@ ad domains, so no foreign endpoint or CA was imported. See
 [ATTACHED_PROFILE_AUDIT.md](ATTACHED_PROFILE_AUDIT.md) and the accompanying
 hash manifest for the exact evidence.
 
+## Cache policy follow-up
+
+A bounded follow-up reviewed November commits for SmartDNS, Blocky, AdGuard dnsproxy, Routedns and Unbound. SmartDNS serve-expired and nftset changes were excluded because they would serve expired data or mutate Linux kernel sets outside the current DoH contract. AdGuard byte-cache work and Routedns connection-timeout work are already covered independently by the bounded byte cache and explicit DoH connection/TLS/read budgets. Blocky's zero-TTL DoH max-age behavior is covered by the current `lifetime <= 0` `no-store` policy; a new explicit regression covers forwarded zero-TTL GET responses. The focused cache-policy suite passes 7 tests and the full local suite passes 124 tests with one skip. No runtime code or profile bytes changed in this follow-up.
 
