@@ -203,3 +203,14 @@ its existing `revenuecat.com`, `rc-backup.com`, Firebase, Spotify, YouTube and
 ad domains, so no foreign endpoint or CA was imported. See
 [ATTACHED_PROFILE_AUDIT.md](ATTACHED_PROFILE_AUDIT.md) and the accompanying
 hash manifest for the exact evidence.
+
+
+Production evidence additions: an external 20-sample DoH benchmark measured
+median 159.96 ms for intercept, 151.94 ms for the new ad sinkhole and 157.41 ms
+for forward DNS; p95 values were 168.10, 163.80 and 166.90 ms respectively.
+The VPS resource checkpoint was 153,841,664 bytes current service memory,
+250,118,144 bytes peak, four tasks of a 64-task limit, 1.6 GiB free disk and
+NOFILE 65535. These are measurements, not capacity guarantees; details are in
+[PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md). The sanitized security audit is
+in [SECURITY_AUDIT.md](SECURITY_AUDIT.md); public CI contains no private-key
+path, while local reference material remains outside public packaging.
