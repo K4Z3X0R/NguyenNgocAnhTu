@@ -6,4 +6,6 @@ Fallback uses a separate pooled aiohttp session (8 connections, 2-second total t
 
 Six regressions cover last-resort routing, no fallback on primary success, genuine SERVFAIL on failure, question mismatch, real HTTP media/wire-size parsing, and rejection of an untrusted TLS peer. The VPS-runtime suite passed 108 tests plus stage and public smoke. Both literal-IP endpoints were probed with real TLS verification. A synthetic unavailable-UDP call through the deployed module returned a genuine DoH answer then a cache hit, without changing host firewall rules. Canonical profile bytes remain unchanged.
 
+RFC 8484 Age handling is now covered by six additional actual-HTTP regressions and 114 passing VPS-runtime tests. The upstream HTTP Age is subtracted before DNS reply/cache insertion, including negative SOA lifetime. Malformed/duplicate values are rejected and oversized decimal values saturate safely. See [DNS_HTTPS_AGE.md](DNS_HTTPS_AGE.md).
+
 This implements a transport fallback idea found in the reviewed AdGuard/DoH infrastructure sources. No third-party source code was copied. HTTPS can itself fail; this does not promise universal availability or provide DNSSEC cryptographic validation.
