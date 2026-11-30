@@ -1,0 +1,9 @@
+# Bounded refresh before DNS cache expiry
+
+DNSRelay now refreshes frequently accessed cache entries in the background when their remaining lifetime is at most 10 seconds. The current still-valid answer returns immediately. The idea was reviewed in [Routedns cache.go](https://github.com/folbricht/routedns/blob/7cc4b65cd975881ac4772f90b169316ea9ee429a/cache.go) at its pinned November revision; this Python implementation was written independently and no upstream source code was copied.
+
+Only entries whose admitted lifetime was at least 30 seconds are eligible. Refreshes use the existing upstream validation, TLS, fallback, TTL/signature limits and cache byte/entry limits. There are at most four background refreshes and they share the existing overall pending capacity. One key has at most one attempt during the life of its current entry. A failed refresh keeps a still-valid cached answer and does not retry on every hit. Expired answers are never served; a caller arriving after expiry can join the in-flight refresh. Shutdown cancels pending work and closes sessions.
+
+The feature is bounded on-demand work, not a timer or permanent polling job. No record is refreshed unless a client hits the existing cache. Short-lived records and `prefetch_trigger=0` do not prefetch. TSIG bypass remains intact. This adds upstream requests for eligible popular records, bounded by the existing capacities; it does not promise universal latency or availability improvements.
+
+Eight regressions cover old-answer/fresh-answer transition, long-TTL and short-lifetime exclusions, disabled mode, capacity, refresh failure/SERVFAIL, expiry coalescing with caller transaction IDs and shutdown cancellation. The full VPS stage passed 122 tests plus actual staged backend smoke. Transactional deployment passed loopback/public smoke and preserved the canonical profile bytes.

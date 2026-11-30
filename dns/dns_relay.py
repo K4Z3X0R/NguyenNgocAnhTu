@@ -16,18 +16,24 @@ from aiohttp import ClientError, ClientSession, ClientTimeout, DummyCookieJar, T
 class DNSRelay:
     def __init__(self, servers=("1.1.1.1", "8.8.8.8"), capacity=4096,
                  byte_capacity=8 * 1024 * 1024, pending_capacity=128,
-                 doh_servers=("https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query")):
+                 doh_servers=("https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query"),
+                 prefetch_trigger=10, prefetch_capacity=4):
         self.servers = servers
         self.doh_servers = tuple(doh_servers)
         self.doh_session = None
         self.capacity = capacity
         self.byte_capacity = byte_capacity
         self.pending_capacity = min(capacity, pending_capacity)
+        self.prefetch_trigger = max(0, int(prefetch_trigger))
+        self.prefetch_capacity = max(0, min(int(prefetch_capacity), self.pending_capacity))
+        self.prefetching = set()
+        self.prefetch_attempted = set()
         self.cache_bytes = 0
         self.cache = OrderedDict()
         self.pending = {}
 
     def discard(self, key):
+        self.prefetch_attempted.discard(key)
         entry = self.cache.pop(key, None)
         if entry is not None:
             self.cache_bytes -= len(key) + len(entry[2]) + 256
@@ -156,6 +162,27 @@ class DNSRelay:
                     self.discard(next(iter(self.cache)))
         return response.to_wire()
 
+    def _schedule_prefetch(self, key, query):
+        """Refresh a nearly expired cache entry without unbounded background work."""
+        if (self.prefetch_trigger <= 0 or self.prefetch_capacity <= 0 or
+                key in self.pending or key in self.prefetch_attempted or
+                len(self.prefetching) >= self.prefetch_capacity or
+                len(self.pending) >= self.pending_capacity):
+            return
+        task = asyncio.create_task(self.fill(key, query))
+        self.prefetching.add(key)
+        self.prefetch_attempted.add(key)
+        self.pending[key] = task
+        def done(completed):
+            self.prefetching.discard(key)
+            if self.pending.get(key) is completed:
+                self.pending.pop(key, None)
+            # Background refreshes have no waiter while the cached answer is
+            # still valid. Retrieve failures without leaking query/error data.
+            if not completed.cancelled():
+                completed.exception()
+        task.add_done_callback(done)
+
     async def resolve(self, query):
         if query.had_tsig:
             return await self.exchange(query), "bypass"
@@ -176,6 +203,9 @@ class DNSRelay:
                     for section in (response.answer, response.authority, response.additional):
                         for rr in section:
                             rr.ttl = max(0, min(rr.ttl - age, remaining))
+                    if (expires - inserted >= 30 and self.prefetch_trigger and remaining > 0 and
+                            remaining <= self.prefetch_trigger):
+                        self._schedule_prefetch(key, query)
                     return response, "hit"
             self.discard(key)
         task = self.pending.get(key)
