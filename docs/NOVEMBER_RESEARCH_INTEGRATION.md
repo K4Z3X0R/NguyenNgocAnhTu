@@ -157,3 +157,9 @@ error responses as success, stores VIP identity and calls a mutable worker. It
 was excluded as entitlement/proxy mutation; see
 [JS_SOURCE_REVIEW.md](JS_SOURCE_REVIEW.md).
 
+Two additional large sources were read directly: `iTunes.js` rewrites
+`verifyReceipt` data and expiry fields, while `revenuecat.js` hooks receipts/
+subscribers and fabricates future entitlement fields. Both are excluded as
+subscription mutation; no remote script or client hook was executed. Details
+and exact hashes are in [JS_SOURCE_REVIEW.md](JS_SOURCE_REVIEW.md).
+

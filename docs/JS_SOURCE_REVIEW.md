@@ -38,3 +38,23 @@ globals or use mutable remote workers do not fit that boundary. The remaining
 large JavaScript bundles retain their existing bounded REA/source limitations;
 the overall research goal remains active.
 
+## Additional pinned large-script checks
+
+Two other exact sources from `phamnhatluong__LocketDNS-main` were read directly:
+
+- `iTunes.js`, SHA-256
+  `8d497ed97f7ef421401a06d713508f01b599596f2e4ee60f65f7e869ad7e749a`, is a
+  `buy.itunes.apple.com/verifyReceipt` response script. It parses receipt JSON,
+  selects product mappings, fills missing receipt fields and rewrites expiry and
+  latest receipt data. It is receipt/subscription mutation and is excluded.
+- `revenuecat.js`, SHA-256
+  `9ab0d0c6490768c9b064806a1249c9fbaeb664b36f1fb62392420c87092e2746`, hooks
+  RevenueCat receipts/subscribers, contains a large entitlement mapping and
+  writes future expiry/subscription fields. It is excluded as direct entitlement
+  fabrication and has mutable remote script references.
+
+Neither source was executed, fetched from its remote script URL, or copied into
+the DNS relay/profile. The existing bounded Spotify and DoH behavior remains
+independently implemented and tested; these client proxy scripts do not supply a
+safe DNS feature.
+
