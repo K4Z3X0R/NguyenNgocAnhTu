@@ -27,7 +27,8 @@ class DNSHTTPSFallbackTests(unittest.IsolatedAsyncioTestCase):
             tls.load_cert_chain(cert,key)
             query=dns.message.make_query('fixture.example.', 'A')
             async def handler(request):
-                return web.Response(body=dns.message.make_response(query).to_wire(),content_type='application/dns-message')
+                incoming = dns.message.from_wire(await request.read())
+                return web.Response(body=dns.message.make_response(incoming).to_wire(),content_type='application/dns-message')
             app=web.Application(); app.router.add_post('/dns-query',handler)
             upstream=TestServer(app,scheme='https')
             await upstream.start_server(ssl=tls)
@@ -42,13 +43,18 @@ class DNSHTTPSFallbackTests(unittest.IsolatedAsyncioTestCase):
     async def test_actual_http_parser_bounds_wire_and_matches_question(self):
         query = dns.message.make_query('expected.example.', 'A')
         answer = dns.message.make_response(query)
+        answer.answer.append(dns.rrset.from_text('expected.example.', 30, 'IN', 'A', '192.0.2.44'))
         other = dns.message.make_response(dns.message.make_query('other.example.', 'A'))
         seen = []
         async def handler(request):
-            seen.append({'body':await request.read(), 'headers':dict(request.headers)})
+            incoming = dns.message.from_wire(await request.read())
+            seen.append({'body':incoming.to_wire(), 'headers':dict(request.headers)})
             if request.path == '/good':
-                return web.Response(body=answer.to_wire(), content_type='application/dns-message')
+                response = dns.message.make_response(incoming)
+                response.answer.extend(answer.answer)
+                return web.Response(body=response.to_wire(), content_type='application/dns-message')
             if request.path == '/bad-question':
+                other.id = incoming.id
                 return web.Response(body=other.to_wire(), content_type='application/dns-message')
             if request.path == '/large':
                 response = web.StreamResponse(headers={'Content-Type':'application/dns-message'})
@@ -83,23 +89,31 @@ class DNSHTTPSFallbackTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_https_fallback_is_last_resort_and_preserves_wire_answer(self):
         query = dns.message.make_query('fallback.example.', 'A')
-        answer = dns.message.make_response(query)
-        answer.answer.append(dns.rrset.from_text('fallback.example.', 30, 'IN', 'A', '192.0.2.44'))
         relay = DNSRelay(servers=('1.1.1.1',), doh_servers=('https://resolver.test/dns-query',))
+        async def upstream_answer(upstream_query, endpoint):
+            response = dns.message.make_response(upstream_query)
+            response.answer.append(dns.rrset.from_text('fallback.example.', 30, 'IN', 'A', '192.0.2.44'))
+            return response
         with patch('dns_relay.dns.asyncquery.udp', AsyncMock(side_effect=OSError('udp down'))), \
-             patch.object(relay, 'exchange_https', AsyncMock(return_value=answer)) as doh:
+             patch.object(relay, 'exchange_https', AsyncMock(side_effect=upstream_answer)) as doh:
             result = await relay.exchange(query)
         self.assertTrue(query.is_response(result))
         self.assertEqual(result.answer[0][0].address, '192.0.2.44')
-        doh.assert_awaited_once_with(query, 'https://resolver.test/dns-query')
+        upstream_query = doh.await_args.args[0]
+        self.assertNotEqual(upstream_query.id, query.id)
+        self.assertEqual(doh.await_args.args[1], 'https://resolver.test/dns-query')
+        self.assertEqual(result.id, query.id)
 
     async def test_https_fallback_is_skipped_when_udp_succeeds(self):
         query = dns.message.make_query('fast.example.', 'A')
-        answer = dns.message.make_response(query)
         relay = DNSRelay(doh_servers=('https://resolver.test/dns-query',))
-        with patch('dns_relay.dns.asyncquery.udp', AsyncMock(return_value=answer)), \
-             patch.object(relay, 'exchange_https', AsyncMock(return_value=answer)) as doh:
-            await relay.exchange(query)
+        async def udp_answer(upstream_query, server, timeout):
+            return dns.message.make_response(upstream_query)
+        with patch('dns_relay.dns.asyncquery.udp', AsyncMock(side_effect=udp_answer)) as udp, \
+             patch.object(relay, 'exchange_https', AsyncMock()) as doh:
+            result = await relay.exchange(query)
+        self.assertEqual(result.id, query.id)
+        self.assertNotEqual(udp.await_args.args[0].id, query.id)
         doh.assert_not_called()
 
     async def test_failed_https_fallback_returns_servfail_without_synthetic_success(self):
@@ -122,3 +136,4 @@ class DNSHTTPSFallbackTests(unittest.IsolatedAsyncioTestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
