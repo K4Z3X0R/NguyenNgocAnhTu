@@ -1,6 +1,7 @@
 """Bounded, TTL-aware forwarding cache for the existing DoH handler."""
 import asyncio
 import math
+import secrets
 import time
 from collections import OrderedDict
 
@@ -74,13 +75,26 @@ class DNSRelay:
         return max(0, lifetime)
 
     async def exchange(self, query):
+        # Give each non-TSIG upstream exchange an unpredictable transaction ID,
+        # then restore the client's ID before returning the validated response.
+        # This prevents cross-request ID reuse while preserving RFC response
+        # semantics at the DoH boundary. Signed TSIG messages are left intact.
+        upstream_query = query
+        if not query.had_tsig:
+            upstream_query = dns.message.from_wire(query.to_wire())
+            upstream_query.id = secrets.randbits(16)
+            while upstream_query.id == query.id:
+                upstream_query.id = secrets.randbits(16)
         for server in self.servers:
             try:
-                response = await dns.asyncquery.udp(query, server, timeout=1.0)
+                response = await dns.asyncquery.udp(upstream_query, server, timeout=1.0)
                 if response.flags & dns.flags.TC:
-                    response = await dns.asyncquery.tcp(query, server, timeout=1.5)
+                    response = await dns.asyncquery.tcp(upstream_query, server, timeout=1.5)
+                if not upstream_query.is_response(response):
+                    continue
                 if response.rcode() in (dns.rcode.SERVFAIL, dns.rcode.REFUSED):
                     continue
+                response.id = query.id
                 return response
             except (OSError, EOFError, dns.exception.DNSException):
                 continue
@@ -89,13 +103,14 @@ class DNSRelay:
         # redirects, inherited request headers or environment proxy settings.
         for endpoint in self.doh_servers:
             try:
-                response = await self.exchange_https(query, endpoint)
-                if not query.is_response(response):
+                response = await self.exchange_https(upstream_query, endpoint)
+                if not upstream_query.is_response(response):
                     continue
                 if response.flags & dns.flags.TC:
                     continue
                 if response.rcode() in (dns.rcode.SERVFAIL, dns.rcode.REFUSED):
                     continue
+                response.id = query.id
                 return response
             except (OSError, EOFError, ValueError, ClientError, dns.exception.DNSException):
                 continue
@@ -236,3 +251,4 @@ class DNSRelay:
         await asyncio.gather(*tasks, return_exceptions=True)
         if self.doh_session is not None and not self.doh_session.closed:
             await self.doh_session.close()
+
