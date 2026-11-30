@@ -110,6 +110,15 @@ class DNSRelay:
         ) as result:
             if result.status != 200 or result.content_type != 'application/dns-message':
                 raise ValueError('Invalid DoH response')
+            ages = result.headers.getall('Age', [])
+            age = 0
+            if ages:
+                if len(ages) != 1 or not ages[0].isascii() or not ages[0].isdigit():
+                    raise ValueError('Invalid DoH response age')
+                digits = ages[0].lstrip('0') or '0'
+                # Saturate beyond every possible wire TTL without converting
+                # an arbitrarily long HTTP integer to a Python integer.
+                age = 4294967295 if len(digits) > 10 else min(int(digits), 4294967295)
             data = bytearray()
             async for chunk in result.content.iter_chunked(8192):
                 if len(data) + len(chunk) > 65535:
@@ -118,6 +127,17 @@ class DNSRelay:
             response = dns.message.from_wire(bytes(data))
             if not query.is_response(response):
                 raise ValueError('DoH response does not match query')
+            if age:
+                if response.had_tsig:
+                    raise ValueError('Cannot adjust age of signed DNS message')
+                negative = response.rcode() == dns.rcode.NXDOMAIN or not any(
+                    rr.rdtype == query.question[0].rdtype for rr in response.answer)
+                for section in (response.answer, response.authority, response.additional):
+                    for rrset in section:
+                        ttl = rrset.ttl
+                        if negative and section is response.authority and rrset.rdtype == dns.rdatatype.SOA:
+                            ttl = min([ttl] + [item.minimum for item in rrset])
+                        rrset.ttl = max(0, ttl - age)
             return response
 
     async def fill(self, key, query):
