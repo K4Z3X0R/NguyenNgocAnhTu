@@ -1,13 +1,13 @@
 # November DNS repository coverage matrix
 
-This matrix makes the research boundary explicit. The November discovery export contains 1,969 deduplicated repository results. All 1,969 received metadata discovery and name-based prioritization. Fifteen mature DNS candidates received direct license, November-commit and selected-source review; the remaining 1,954 are metadata-only and were not treated as semantically reviewed.
+This matrix makes the research boundary explicit. The November discovery export contains 1,969 deduplicated repository results. All 1,969 received metadata discovery and name-based prioritization. Twenty-three mature/secondary DNS candidates received direct license, November-commit and selected-source review; the remaining 1,946 are metadata-only and were not treated as semantically reviewed.
 
 ## Counts
 
 - Discovery rows: 1,969
 - Deduplicated repositories: 1,969
-- Mature candidates with direct source/commit/license review: 15
-- Metadata-only repositories: 1,954
+- Mature/secondary candidates with direct source/commit/license review: 23
+- Metadata-only repositories: 1,946
 - Name-prioritized resolver/core candidates: 106
 - Name-prioritized DoH candidates: 16
 - Name-prioritized blocklist/adblock candidates: 129
@@ -17,7 +17,7 @@ Name buckets are prioritization aids only. A repository name does not prove its 
 
 ## Directly reviewed mature candidates
 
-AdGuard Home, AdGuard dnsproxy, Pi-hole FTL, docker-pi-hole, CoreDNS blocklist, Knot Resolver, SmartDNS-RS, SmartDNS, DNSCrypt doh-server, DNSCrypt dnscrypt-resolvers, Blocky, Unbound, Routedns, SDNS and m13253 dns-over-https.
+AdGuard Home, AdGuard dnsproxy, Pi-hole FTL, docker-pi-hole, CoreDNS blocklist, Knot Resolver, SmartDNS-RS, SmartDNS, DNSCrypt doh-server, DNSCrypt dnscrypt-resolvers, Blocky, Unbound, Routedns, SDNS, m13253 dns-over-https, CoreDNS, PowerDNS, DNSCrypt proxy, Technitium and related secondary resolver candidates.
 
 ## Integration outcomes
 
