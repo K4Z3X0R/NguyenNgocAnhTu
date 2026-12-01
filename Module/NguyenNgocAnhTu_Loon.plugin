@@ -93,8 +93,8 @@ RULE-SET,https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Rules/
 #    thay vì bị rule PROXY định tuyến chặn trước (đồng bộ thứ tự với Premium.module).
 # ⚠️ Pin theo commit (giảm rủi ro chuỗi cung ứng). Bump SHA định kỳ để nhận domain phishing mới.
 #    Banking_VN ở trên đã che rủi ro chặn nhầm host ngân hàng.
-# 🔄 SHA bumped 2026-07-16 ← commit 2026-07-15 (BigDargon)
-RULE-SET,https://raw.githubusercontent.com/bigdargon/hostsVN/cd4d77094dd53290f24907711747cd977ee420ed/extensions/threat/surge-rule.conf,REJECT
+# 🔄 SHA bumped 2026-12-01 ← commit 2026-11-08 (BigDargon)
+RULE-SET,https://raw.githubusercontent.com/bigdargon/hostsVN/ebf258b82187e501a96ce4f0af197f3956eba0c0/extensions/threat/surge-rule.conf,REJECT
 
 # --- Dịch vụ nội địa (Ngân hàng, App VN, Apple CDN) kết nối trực tiếp ---
 RULE-SET,https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Rules/Direct.list,DIRECT
@@ -103,6 +103,7 @@ RULE-SET,https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Rules/
 RULE-SET,https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Rules/Gaming_Direct.list,DIRECT
 
 # --- Vietnam Local Network & GeoIP fallback ---
+IP-CIDR,0.0.0.0/32,REJECT,no-resolve
 GEOIP,VN,DIRECT
 
 [Script]

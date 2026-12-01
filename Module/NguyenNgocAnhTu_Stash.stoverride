@@ -797,6 +797,7 @@ rules:
 
   # --- 13.4 Vietnam Local Network & GeoIP (Lightning fast local traffic) ---
   - DOMAIN-SUFFIX,vn,DIRECT
+  - IP-CIDR,0.0.0.0/32,REJECT,no-resolve
   - GEOIP,VN,DIRECT
 
 
@@ -892,6 +893,10 @@ mitm:
   - "firebaseremoteconfig.googleapis.com"
   - "api.rophim1.vip"
   - "rophimapi.net"
+  - "pool.elsanow.io"
+  - "mobile-api.adguard.org"
+  - "*.grammarly.com"
+  - "sub.store"
 
 force-http-engine:
   - "api.revenuecat.com:443"

@@ -13,9 +13,9 @@
 bypass-system = true
 
 udp-policy-not-supported-behaviour = DIRECT
-always-real-ip = *.srv.nintendo.net, *.stun.playstation.net, xbox.*.microsoft.com, *.xboxlive.com, *.turn.apple.com, *.stun.services.mozilla.com
-skip-proxy = %APPEND% 127.0.0.1, 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, 100.64.0.0/10, 17.0.0.0/8, localhost, *.local, *.lan, captive.apple.com, detectportal.firefox.com, connectivitycheck.gstatic.com, clients3.google.com, www.msftconnecttest.com, www.msftncsi.com
-tun-excluded-routes = %APPEND% 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, 255.255.255.255/32, 239.255.255.250/32
+always-real-ip = %APPEND% *.srv.nintendo.net, *.stun.playstation.net, xbox.*.microsoft.com, *.xboxlive.com, *.turn.apple.com, *.stun.services.mozilla.com, *.battlenet.com, stun.*, stun.*.*, *.local, *.lan, *.msftconnecttest.com, *.msftncsi.com, captive.apple.com, time.apple.com, *.pool.ntp.org
+skip-proxy = %APPEND% 127.0.0.1, 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, 100.64.0.0/10, 169.254.0.0/16, 17.0.0.0/8, fe80::/10, fc00::/7, localhost, *.local, *.lan, *.internal, *.home.arpa, captive.apple.com, sequoia.apple.com, seed-sequoia.siri.apple.com, *.ls.apple.com, *.push.apple.com, *.ess.apple.com, detectportal.firefox.com, connectivitycheck.gstatic.com, clients3.google.com, www.msftconnecttest.com, www.msftncsi.com
+tun-excluded-routes = %APPEND% 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, 255.255.255.255/32, 239.255.255.250/32, ::1/128, fc00::/7, fe80::/10, ff00::/8
 force-http-engine-hosts = %APPEND% api.revenuecat.com:443, api.rc-backup.com:443, firebaseremoteconfig.googleapis.com:443
 
 [Rule]
@@ -108,7 +108,7 @@ RULE-SET,https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Rules/
 RULE-SET,https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Rules/Gambling.list,REJECT
 
 # --- Chống Lừa đảo & Phishing từ cộng đồng HostsVN (BigDargon) ---
-RULE-SET,https://raw.githubusercontent.com/bigdargon/hostsVN/cd4d77094dd53290f24907711747cd977ee420ed/extensions/threat/surge-rule.conf,REJECT
+RULE-SET,https://raw.githubusercontent.com/bigdargon/hostsVN/ebf258b82187e501a96ce4f0af197f3956eba0c0/extensions/threat/surge-rule.conf,REJECT
 
 # --- Dịch vụ nội địa (Ngân hàng, App VN, Apple CDN) kết nối trực tiếp ---
 RULE-SET,https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Rules/Direct.list,DIRECT
@@ -117,6 +117,7 @@ RULE-SET,https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Rules/
 RULE-SET,https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Rules/Gaming_Direct.list,DIRECT
 
 # --- GeoIP Việt Nam → DIRECT (Tối ưu traffic nội địa) ---
+IP-CIDR,0.0.0.0/32,REJECT,no-resolve
 GEOIP,VN,DIRECT
 
 

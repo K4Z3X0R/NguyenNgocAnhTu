@@ -8,8 +8,6 @@ DOMAIN-SUFFIX,garena.vn
 DOMAIN-SUFFIX,garenacdn.com
 DOMAIN-SUFFIX,garenanow.com
 DOMAIN-SUFFIX,playfps.vn
-DOMAIN-SUFFIX,lienquan.garena.vn
-DOMAIN-SUFFIX,freefire.garena.com
 
 # --- PUBG Mobile / Krafton ---
 DOMAIN-SUFFIX,pubgmobile.com
@@ -32,7 +30,6 @@ DOMAIN-SUFFIX,moonton.com
 # --- Roblox ---
 DOMAIN-SUFFIX,roblox.com
 DOMAIN-SUFFIX,rbxcdn.com
-DOMAIN-SUFFIX,roblox.qq.com
 
 # --- Call of Duty Mobile / Activision ---
 DOMAIN-SUFFIX,activision.com
@@ -81,7 +78,6 @@ DOMAIN-SUFFIX,vnggames.com
 DOMAIN-SUFFIX,vnggames.vn
 DOMAIN-SUFFIX,zing.vn
 DOMAIN-SUFFIX,pvp.net
-DOMAIN-SUFFIX,val.riotcdn.net
 DOMAIN-SUFFIX,discord.gg
 DOMAIN-SUFFIX,discord.media
 DOMAIN-SUFFIX,discordapp.net

@@ -160,9 +160,6 @@ DOMAIN-SUFFIX,modelcontextprotocol.net
 
 # --- OpenAI & LiveKit Realtime Voice Additions (11-2026) ---
 DOMAIN-SUFFIX,ai.com
-DOMAIN-SUFFIX,chatgpt.livekit.cloud
-DOMAIN-SUFFIX,host.livekit.cloud
-DOMAIN-SUFFIX,turn.livekit.cloud
 DOMAIN-SUFFIX,chatgpt.site
 DOMAIN-SUFFIX,oaistatsig.com
 DOMAIN,openaiassets.blob.core.windows.net

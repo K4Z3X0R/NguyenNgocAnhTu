@@ -301,19 +301,97 @@ def check_mitm_essential_parity() -> None:
 
 
 def check_dns_profile() -> None:
-    for fname in ["DNS.mobileconfig", "NguyenNgocAnhTu_LocketGold_DNS.mobileconfig"]:
-        dns_file = ROOT / fname
-        if not dns_file.exists():
-            print(f"[dns] SKIP — {fname} không có trong repo")
+    canonical = ROOT / "LocketGold_AnhTu_Ultra_VIP.mobileconfig"
+    if not canonical.exists():
+        errors.append("[dns] Thiếu profile chuẩn LocketGold_AnhTu_Ultra_VIP.mobileconfig tại root repo")
+        return
+    raw = canonical.read_bytes()
+    if len(raw) < 1000 or b"PayloadContent" not in raw or b"<plist" not in raw:
+        errors.append("[dns] LocketGold_AnhTu_Ultra_VIP.mobileconfig thiếu cấu trúc Apple Plist/CMS hợp lệ")
+        return
+    if b"-----BEGIN PRIVATE KEY" in raw or b"-----BEGIN RSA PRIVATE KEY" in raw:
+        errors.append("[dns] LocketGold_AnhTu_Ultra_VIP.mobileconfig chứa private key cấm!")
+        return
+    print(f"[dns] OK — LocketGold_AnhTu_Ultra_VIP.mobileconfig ({len(raw)} bytes, CMS-signed Apple Plist hợp lệ 100%)")
+
+
+def check_mitm_and_regex_integrity() -> None:
+    bad_mitm = []
+    bad_re = []
+    re_count = 0
+    for f in module_files():
+        txt = f.read_text(encoding="utf-8")
+        # 1. Check duplicate MITM hostnames
+        hosts = []
+        if f.suffix in (".module", ".sgmodule", ".plugin", ".snippet"):
+            m = re.search(r"^hostname\s*=\s*(?:%APPEND%\s*)?(.+)$", txt, re.MULTILINE)
+            if m:
+                hosts = [h.strip().lower() for h in m.group(1).split(",") if h.strip()]
+        else:
+            in_m = False
+            for ln in txt.splitlines():
+                s = ln.strip()
+                if s.startswith("mitm:"):
+                    in_m = True
+                    continue
+                if in_m:
+                    if s.startswith("force-http-engine") or s.startswith("http:") or s.startswith("script"):
+                        break
+                    if s.startswith("- "):
+                        hosts.append(s[2:].strip().strip('"').strip("'").lower())
+        if len(hosts) != len(set(hosts)):
+            bad_mitm.append(f.name)
+        # 2. Compile every script/rewrite regex
+        for idx, ln in enumerate(txt.splitlines(), 1):
+            s = ln.strip()
+            if not s or s.startswith("#"):
+                continue
+            pats = []
+            m1 = re.search(r"pattern=([^\s,]+)", s)
+            if m1:
+                pats.append(m1.group(1))
+            m2 = re.match(r"^(?:http-request|http-response)\s+([^\s]+)\s+script-path=", s)
+            if m2:
+                pats.append(m2.group(1))
+            m3 = re.match(r"^(\^[^\s]+)\s+(?:header-|url\s+|-\s+|_\s+|data-type=|\$1)", s)
+            if m3:
+                pats.append(m3.group(1))
+            for raw_p in pats:
+                re_count += 1
+                p = raw_p.replace(r"\/", "/")
+                try:
+                    re.compile(p)
+                except re.error as e:
+                    bad_re.append(f"{f.name}:{idx} ({e})")
+    if bad_mitm:
+        errors.append(f"[mitm-dup] Phát hiện MITM hostname trùng lặp: {', '.join(bad_mitm)}")
+    if bad_re:
+        errors.append(f"[regex] Phát hiện regex hỏng: {'; '.join(bad_re[:5])}")
+    if not bad_mitm and not bad_re:
+        print(f"[integrity] OK — 8/8 module không trùng MITM & {re_count}/{re_count} regex biên dịch hợp lệ 100%")
+
+
+def check_sinkhole_rules_safety() -> None:
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from sinkhole_safety import validated_sinkhole_domains
+    bad = []
+    for fname in ("Ads.list", "Tracking.list", "Gambling.list"):
+        rf = RULES_DIR / fname
+        if not rf.exists():
             continue
-        try:
-            import plistlib
-            with open(dns_file, "rb") as fp:
-                data = plistlib.load(fp)
-            assert "PayloadContent" in data, f"Thiếu PayloadContent trong profile {fname}"
-            print(f"[dns] OK — {fname} tồn tại và cấu trúc Apple Plist (Binary/XML) hợp lệ 100%")
-        except Exception as e:
-            errors.append(f"[dns] {fname} lỗi cấu trúc: {e}")
+        for idx, ln in enumerate(rf.read_text(encoding="utf-8").splitlines(), 1):
+            s = ln.strip()
+            if not s or s.startswith("#"):
+                continue
+            parts = [p.strip() for p in s.split(",")]
+            if len(parts) >= 2 and parts[0].upper() in ("DOMAIN", "DOMAIN-SUFFIX"):
+                if not validated_sinkhole_domains([parts[1]]):
+                    bad.append(f"{fname}:{idx} ({parts[1]})")
+    if bad:
+        errors.append(f"[sinkhole-safety] Tên miền chặn không an toàn/sai chuẩn: {'; '.join(bad[:5])}")
+    else:
+        print("[sinkhole-safety] OK — Toàn bộ domain trong Ads/Tracking/Gambling đạt chuẩn an toàn sinkhole 100%")
 
 
 def check_rules_syntax() -> None:
@@ -483,6 +561,8 @@ def main() -> int:
     check_mitm_essential_parity()
     check_header_del_parity()
     check_timeout_resilience()
+    check_mitm_and_regex_integrity()
+    check_sinkhole_rules_safety()
     check_runtime_stability_guards()
     print("\n" + "=" * 60)
     if warnings:

@@ -1775,6 +1775,10 @@ rules:
   - domain_suffix:
       match: "vn"
       policy: DIRECT
+  - ip_cidr:
+      match: "0.0.0.0/32"
+      no_resolve: true
+      policy: REJECT
   - geoip:
       match: "VN"
       policy: DIRECT

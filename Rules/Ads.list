@@ -349,3 +349,32 @@ DOMAIN-SUFFIX,hotjar.com
 DOMAIN-SUFFIX,mixpanel.com
 DOMAIN-SUFFIX,push-sdk.com
 
+
+# --- Vietnamese & Regional Ad Networks (Verified hostsVN 11-2026 ebf258b8) ---
+DOMAIN-SUFFIX,adtimaserver.vn
+DOMAIN-SUFFIX,adflex.vn
+DOMAIN-SUFFIX,anthill.vn
+DOMAIN-SUFFIX,ambient-platform.com
+DOMAIN-SUFFIX,ambientplatform.vn
+DOMAIN-SUFFIX,ambientdsp.com
+DOMAIN-SUFFIX,novanet.vn
+DOMAIN-SUFFIX,novaon.asia
+DOMAIN-SUFFIX,novaonx.com
+DOMAIN-SUFFIX,gammaplatform.com
+DOMAIN-SUFFIX,dable.io
+DOMAIN-SUFFIX,autoads.asia
+DOMAIN-SUFFIX,bidgear.com
+DOMAIN-SUFFIX,lavanetwork.net
+DOMAIN-SUFFIX,polyad.net
+DOMAIN-SUFFIX,yomedia.vn
+DOMAIN-SUFFIX,adsparc.net
+DOMAIN-SUFFIX,adsparc.com
+DOMAIN-SUFFIX,aiactiv.io
+DOMAIN-SUFFIX,klick.vn
+DOMAIN-SUFFIX,proadscdn.com
+DOMAIN-SUFFIX,adasiaholdings.com
+DOMAIN-SUFFIX,cleverads.vn
+DOMAIN-SUFFIX,adsota.com
+DOMAIN-SUFFIX,cityads.com
+DOMAIN-SUFFIX,fuseplatform.net
+DOMAIN-SUFFIX,mclick.mobi
