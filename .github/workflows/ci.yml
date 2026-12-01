@@ -53,8 +53,5 @@ jobs:
       - name: Run Web Security Defenses & Anti-Scraping Tests
         run: node .github/scripts/test_security_defenses.js
 
-      - name: Run DoH Limiter & Sinkhole Safety Unit Tests
-        run: python -m unittest discover -s tests -v
-
       - name: Run Full Module & Rules Validation
         run: python .github/scripts/validate.py

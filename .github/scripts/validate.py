@@ -371,10 +371,27 @@ def check_mitm_and_regex_integrity() -> None:
         print(f"[integrity] OK — 8/8 module không trùng MITM & {re_count}/{re_count} regex biên dịch hợp lệ 100%")
 
 
+_SINKHOLE_NEVER_BLOCK = {
+    "com", "net", "org", "edu", "gov", "mil", "int", "arpa",
+    "localhost", "local", "localdomain", "invalid", "test", "example",
+}
+
+
+def validated_sinkhole_domains(domains) -> list[str]:
+    validated = []
+    for raw in domains:
+        domain = str(raw).strip(".").lower()
+        labels = domain.split(".") if domain else []
+        if (domain in _SINKHOLE_NEVER_BLOCK or len(labels) < 2 or
+                any(not label or len(label) > 63 or label.startswith("-") or label.endswith("-")
+                    for label in labels)):
+            continue
+        if domain not in validated:
+            validated.append(domain)
+    return validated
+
+
 def check_sinkhole_rules_safety() -> None:
-    if str(ROOT) not in sys.path:
-        sys.path.insert(0, str(ROOT))
-    from sinkhole_safety import validated_sinkhole_domains
     bad = []
     for fname in ("Ads.list", "Tracking.list", "Gambling.list"):
         rf = RULES_DIR / fname

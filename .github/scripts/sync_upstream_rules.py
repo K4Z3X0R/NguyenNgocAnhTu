@@ -16,10 +16,24 @@ if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+_SINKHOLE_NEVER_BLOCK = {
+    "com", "net", "org", "edu", "gov", "mil", "int", "arpa",
+    "localhost", "local", "localdomain", "invalid", "test", "example",
+}
 
-from sinkhole_safety import validated_sinkhole_domains
+
+def validated_sinkhole_domains(domains) -> list[str]:
+    validated = []
+    for raw in domains:
+        domain = str(raw).strip(".").lower()
+        labels = domain.split(".") if domain else []
+        if (domain in _SINKHOLE_NEVER_BLOCK or len(labels) < 2 or
+                any(not label or len(label) > 63 or label.startswith("-") or label.endswith("-")
+                    for label in labels)):
+            continue
+        if domain not in validated:
+            validated.append(domain)
+    return validated
 
 RULES_DIR = ROOT / "Rules"
 
