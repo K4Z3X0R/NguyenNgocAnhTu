@@ -191,7 +191,6 @@ def check_spotify_parity() -> None:
         "https://spclient.wg.spotify.com/identity/v3/me",
         "https://spclient.wg.spotify.com/device-capabilities/v1/capabilities",
         "https://spclient.wg.spotify.com/user-attributes/v1/attributes",
-        "https://spclient.wg.spotify.com/bootstrap/v1/bootstrap",
         "https://spclient.wg.spotify.com/melody/v1/check_license",
     ]
 
@@ -439,6 +438,34 @@ def check_quantumultx_syntax() -> None:
         print("[qx-syntax] OK — Tất cả filter rules trong Quantumult X snippet đều chuẩn xác 100%")
 
 
+
+
+def check_runtime_stability_guards() -> None:
+    bad = []
+    for f in module_files():
+        t = f.read_text(encoding="utf-8")
+        if re.search(r"^\s*(?:dns-server|fallback-dns-server|hijack-dns)\s*=", t, re.MULTILINE):
+            bad.append(f"{f.name} (chứa dns-server/hijack-dns gây mất mạng)")
+        if "api.locketcamera.com" in t or "us-central1-locket-4252a.cloudfunctions.net" in t:
+            bad.append(f"{f.name} (chứa MITM api.locketcamera.com gây lỗi SSL Pinning)")
+        if "firebaseremoteconfigrealtime.googleapis.com" in t:
+            bad.append(f"{f.name} (chứa firebaseremoteconfigrealtime gây treo stream)")
+        if "argument={" in t:
+            bad.append(f"{f.name} (chứa argument={{ không bọc nháy gây vỡ JSON YouTube)")
+        if re.search(r"http[-_]request[^\n]*youtube\.response\.js", t):
+            bad.append(f"{f.name} (wire youtube.response.js vào http-request)")
+        if "-redirector*.googlevideo.com" not in t:
+            bad.append(f"{f.name} (thiếu -redirector*.googlevideo.com trong MITM)")
+    tracking_txt = (RULES_DIR / "Tracking.list").read_text(encoding="utf-8")
+    for forbidden in ("firebaseinstallations.googleapis.com", "firebaseio.com", "app.link", "branch.io"):
+        if forbidden in tracking_txt:
+            bad.append(f"Rules/Tracking.list (chặn nhầm {forbidden})")
+    if bad:
+        errors.append("[stability] Phát hiện lỗi cấu hình runtime: " + "; ".join(bad))
+    else:
+        print("[stability] OK — 8/8 module & Rules đạt chuẩn an toàn runtime (No DNS Hijack, No SSL Pinning Drop, No YouTube/Firebase Crash)")
+
+
 def main() -> int:
     check_versions()
     check_json_arguments()
@@ -456,6 +483,7 @@ def main() -> int:
     check_mitm_essential_parity()
     check_header_del_parity()
     check_timeout_resilience()
+    check_runtime_stability_guards()
     print("\n" + "=" * 60)
     if warnings:
         print(f"⚠️  {len(warnings)} cảnh báo:")

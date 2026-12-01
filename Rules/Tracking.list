@@ -28,7 +28,6 @@ DOMAIN-SUFFIX,adsrvr.org
 DOMAIN-SUFFIX,crashlytics.com
 DOMAIN-SUFFIX,braze.com
 DOMAIN-SUFFIX,clevertap.com
-DOMAIN-SUFFIX,intercom.com
 DOMAIN-SUFFIX,mookie1.com
 DOMAIN-SUFFIX,taboola.com
 DOMAIN-SUFFIX,outbrain.com
@@ -95,22 +94,16 @@ DOMAIN-SUFFIX,bdapi.oppomobile.com
 DOMAIN-SUFFIX,iadsdk.apple.com
 
 # --- Tracking mới (07-2026) ---
-DOMAIN-SUFFIX,onesignal.com
 DOMAIN-SUFFIX,leanplum.com
 DOMAIN-SUFFIX,iterable.com
 DOMAIN-SUFFIX,moengage.com
 DOMAIN-SUFFIX,webengage.com
 DOMAIN-SUFFIX,batch.com
 DOMAIN-SUFFIX,customerio.com
-DOMAIN-SUFFIX,branch.io
-DOMAIN-SUFFIX,bnc.lt
-DOMAIN-SUFFIX,app.link
 DOMAIN-KEYWORD,telemetry
 
 # --- Firebase / Google Tracking bổ sung (08-2026) ---
-DOMAIN,firebaseinstallations.googleapis.com
 DOMAIN,firebaselogging-pa.googleapis.com
-DOMAIN-SUFFIX,firebaseio.com
 
 # --- Apple Advertising & Telemetry bổ sung (08-2026) ---
 DOMAIN,advertising.apple.com

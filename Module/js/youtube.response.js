@@ -5099,7 +5099,19 @@
               t.bodyBytes && (t.body = t.bodyBytes, delete t.bodyBytes), $done(t)
           }
           decodeParams(e) {
-              return typeof $argument == "string" && !$argument.includes("{{{") && Object.assign(e, JSON.parse($argument)), e
+              if (typeof $argument == "string" && $argument.trim() && !$argument.includes("{{{")) {
+                  try {
+                      let s = $argument.trim();
+                      if ((s.startsWith("'") && s.endsWith("'")) || (s.startsWith('"') && s.endsWith('"'))) s = s.slice(1, -1);
+                      if (s.includes('\"')) s = s.replace(/\\"/g, '"');
+                      Object.assign(e, JSON.parse(s));
+                  } catch (t) {
+                      this.debug && this.debug("decodeParams fallback: " + t);
+                  }
+              } else if ($argument && typeof $argument == "object") {
+                  try { Object.assign(e, $argument); } catch (t) {}
+              }
+              return e
           }
       },
       me = De;
@@ -5197,10 +5209,10 @@
       }
       decodeArgument() {
           let e = {
-              lyricLang: "off",
-              captionLang: "off",
-              blockUpload: !0,
-              blockImmersive: !0,
+              lyricLang: "vi",
+              captionLang: "vi",
+              blockUpload: !1,
+              blockImmersive: !1,
               blockShorts: !1,
               debug: !1
           };
@@ -5547,11 +5559,19 @@ ${o[0][b][0]}`
       return null
   }
   async function qr() {
+      if (typeof $response == "undefined" || !$response) {
+          w.exit();
+          return
+      }
       let l = or(w.request.url);
       if (l) {
           let e = w.response.bodyBytes;
+          if (!(e instanceof Uint8Array) || e.length === 0) {
+              w.exit();
+              return
+          }
           w.timeStart("fromBinary"), l.fromBinary(e), w.timeEnd("fromBinary"), w.timeStart("modify"), await l.pure(), w.timeEnd("modify"), l.done()
-      } else w.msg("YouTube Enhance", "\u811A\u672C\u9700\u8981\u66F4\u65B0", "\u5916\u90E8\u8D44\u6E90 -> \u5168\u90E8\u66F4\u65B0"), w.exit()
+      } else w.exit()
   }
   qr().catch(l => {
       console.log(l.message), w.exit()

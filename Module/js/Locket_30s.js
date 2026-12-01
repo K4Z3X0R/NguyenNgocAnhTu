@@ -1063,7 +1063,7 @@ if (typeof $response === "undefined" || $response === null) {
     // ============================================================
     Object.assign(obj.entries, {
         cdn_domain_replacements: JSON.stringify({
-            // direct storage domain
+            "firebasestorage.googleapis.com": "cdn.locketcamera.com"
         }),
         cdn_domain_replacements_video: "true",
         storage_bucket: "gs://locket-img",

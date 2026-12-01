@@ -2,7 +2,7 @@
 # v3.2.6-apex (2026-10-30)
 # https://github.com/K4Z3X0R/NguyenNgocAnhTu
 
-hostname=*.googlevideo.com,www.youtube.com,s.youtube.com,youtubei.googleapis.com,spclient.wg.spotify.com,*-spclient.spotify.com,gads.current.spotify.com,api.spotify.com,api.revenuecat.com,api.rc-backup.com,buy.itunes.apple.com,api.picsart.com,api.picsart.cn,api.meiease.com,api.meiease.cn,api-mobile.soundcloud.com,api-account.kinemasters.com,photos.adobe.io,lcs-mobile-cops.adobe.io,app.algoriddim.com,api.calm.com,api.busuu.com,api.prod.headspace.com,vsco.co,mb3admin.com,api.funimate.com,us-central1-alight-creative.cloudfunctions.net,api-sub.meitu.com,premium-*.truecaller.com,*.intsig.net,api.mr.pixocial.com,newbeee-api.beautyplus.com,user-snow-api.snow.me,user-kaji-api.b612kaji.com,h5.xiuxiu.meitu.com,api.xiuxiu.meitu.com,account.wps.cn,*.account.wps.com,www.xmind.cn,www.xmind.net,www.xmind.app,ars.alar.my,subscription.grammarly.com,notability.com,lapi.photomath.net,pro.smallpdf.com,billing.peakcloud.org,api.polaxiong.com,premium-api.myfitnesspal.com,apic.musixmatch.com,server.yoyiapp.com,mid.zineapi.com,apimboom2.globaldelight.net,api.flexibits.com,api.craft.do,dayone.app,restore-access.indream.app,service.ilovepdf.com,api.mondlylanguages.com,api.memrise.com,api.alohaprofile.com,pre.dailyyoga.com,app-subscription-proxy.accuweather.com,api-production.endel.io,flomoapp.com,backend.getdrafts.com,api.gotokeep.com,payments.invideo.io,ssl-api.itranslateapp.com,payment-api.lingvist.com,*.oracle.bendingspoonsapps.com,app.bilibili.com,accounts.agenda.com,license.pdfexpert.com,api.sortedapp.com,com.zijayrate.analogcam,v1.darkroom.co,api.elsaspeak.com,api.photoroom.com,api.remini.ai,api.bazaart.me,sub.store,api.duolingo.com,ios-api-cdn.duolingo.com,api.mycake.me,quizlet.com,firebaseremoteconfig.googleapis.com, pool.elsanow.io, mobile-api.adguard.org, *.grammarly.com, api.rophim1.vip, rophimapi.net
+hostname=-redirector*.googlevideo.com,*.googlevideo.com,www.youtube.com,s.youtube.com,youtubei.googleapis.com,spclient.wg.spotify.com,*-spclient.spotify.com,gads.current.spotify.com,api.spotify.com,api.revenuecat.com,api.rc-backup.com,buy.itunes.apple.com,api.picsart.com,api.picsart.cn,api.meiease.com,api.meiease.cn,api-mobile.soundcloud.com,api-account.kinemasters.com,photos.adobe.io,lcs-mobile-cops.adobe.io,app.algoriddim.com,api.calm.com,api.busuu.com,api.prod.headspace.com,vsco.co,mb3admin.com,api.funimate.com,us-central1-alight-creative.cloudfunctions.net,api-sub.meitu.com,premium-*.truecaller.com,*.intsig.net,api.mr.pixocial.com,newbeee-api.beautyplus.com,user-snow-api.snow.me,user-kaji-api.b612kaji.com,h5.xiuxiu.meitu.com,api.xiuxiu.meitu.com,account.wps.cn,*.account.wps.com,www.xmind.cn,www.xmind.net,www.xmind.app,ars.alar.my,subscription.grammarly.com,notability.com,lapi.photomath.net,pro.smallpdf.com,billing.peakcloud.org,api.polaxiong.com,premium-api.myfitnesspal.com,apic.musixmatch.com,server.yoyiapp.com,mid.zineapi.com,apimboom2.globaldelight.net,api.flexibits.com,api.craft.do,dayone.app,restore-access.indream.app,service.ilovepdf.com,api.mondlylanguages.com,api.memrise.com,api.alohaprofile.com,pre.dailyyoga.com,app-subscription-proxy.accuweather.com,api-production.endel.io,flomoapp.com,backend.getdrafts.com,api.gotokeep.com,payments.invideo.io,ssl-api.itranslateapp.com,payment-api.lingvist.com,*.oracle.bendingspoonsapps.com,app.bilibili.com,accounts.agenda.com,license.pdfexpert.com,api.sortedapp.com,com.zijayrate.analogcam,v1.darkroom.co,api.elsaspeak.com,api.photoroom.com,api.remini.ai,api.bazaart.me,sub.store,api.duolingo.com,ios-api-cdn.duolingo.com,api.mycake.me,quizlet.com,firebaseremoteconfig.googleapis.com, pool.elsanow.io, mobile-api.adguard.org, *.grammarly.com, api.rophim1.vip, rophimapi.net
 
 # === BLOCK QUIC FOR YOUTUBE & SPOTIFY & LOCKET MITM ===
 # Lưu ý: Quantumult X snippet không hỗ trợ cú pháp AND/PROTOCOL (chỉ Surge/Loon/Stash hỗ trợ).
@@ -28,11 +28,6 @@ host, iadsdk.apple.com, reject
 
 # === BLOCK WEBRTC LEAK (Specific servers) ===
 # Note: Generic KEYWORD stun/turn removed — breaks VoIP (FaceTime, WhatsApp, Zoom)
-host-suffix, stun.l.google.com, reject
-host-suffix, stun1.l.google.com, reject
-host-suffix, stun2.l.google.com, reject
-host-suffix, stun3.l.google.com, reject
-host-suffix, stun4.l.google.com, reject
 
 # === BLOCK SPOTIFY ADS & TRACKERS 100% ===
 # Note: audio-ak and heads-ak must be DIRECT to stream audio smoothly
@@ -589,77 +584,12 @@ host-keyword, new88, reject
 # └──────────────────────────────────────────────────────┘
 
 # --- 6.1 OpenAI / ChatGPT ---
-host-suffix, openai.com,PROXY
-host-suffix, chatgpt.com,PROXY
-host-suffix, oaistatic.com,PROXY
-host-suffix, oaiusercontent.com,PROXY
-host-suffix, chat.openai.com.cdn.cloudflare.net,PROXY
-host-keyword, openai,PROXY
-
 # --- 6.2 Anthropic / Claude ---
-host-suffix, claude.ai,PROXY
-host-suffix, anthropic.com,PROXY
-
 # --- 6.3 Google AI ---
-host-suffix, gemini.google.com,PROXY
-host-suffix, bard.google.com,PROXY
-host-suffix, makersuite.google.com,PROXY
-host-suffix, generativelanguage.googleapis.com,PROXY
-host-suffix, aistudio.google.com,PROXY
-host-suffix, deepmind.google,PROXY
-
 # --- 6.4 Microsoft Copilot ---
-host-suffix, copilot.microsoft.com,PROXY
-host-suffix, sydney.bing.com,PROXY
-host-suffix, edgeservices.bing.com,PROXY
-
 # --- 6.5 Other AI Services ---
-host-suffix, midjourney.com,PROXY
-host-suffix, stability.ai,PROXY
-host-suffix, perplexity.ai,PROXY
-host-suffix, huggingface.co,PROXY
-host-suffix, poe.com,PROXY
-host-suffix, character.ai,PROXY
-host-suffix, replicate.com,PROXY
-host-suffix, runway.com,PROXY
-host-suffix, suno.ai,PROXY
-host-suffix, udio.com,PROXY
-host-suffix, cursor.sh,PROXY
-host-suffix, v0.dev,PROXY
-
 # --- 6.6 New AI Services (2025-2026) ---
-host-suffix, x.ai,PROXY
-host-suffix, deepseek.com,PROXY
-host-suffix, mistral.ai,PROXY
-host-suffix, cohere.com,PROXY
-host-suffix, together.ai,PROXY
-host-suffix, groq.com,PROXY
-host-suffix, bolt.new,PROXY
-host-suffix, replit.com,PROXY
-host-suffix, windsurf.com,PROXY
-host-suffix, codeium.com,PROXY
-host-suffix, lovable.dev,PROXY
-host-suffix, labs.google,PROXY
-host-suffix, notebooklm.google,PROXY
-host-suffix, notebooklm.google.com,PROXY
 # --- 6.7 AI Services (2026) [SYNC] ---
-host-suffix, grok.com,PROXY
-host-suffix, qwen.ai,PROXY
-host-suffix, kimi.com,PROXY
-host-suffix, moonshot.cn,PROXY
-host-suffix, genspark.ai,PROXY
-host-suffix, manus.im,PROXY
-host-suffix, abacus.ai,PROXY
-host-suffix, fireworks.ai,PROXY
-host-suffix, openrouter.ai,PROXY
-host-suffix, elevenlabs.io,PROXY
-host-suffix, heygen.com,PROXY
-host-suffix, pika.art,PROXY
-host-suffix, krea.ai,PROXY
-host-suffix, ideogram.ai,PROXY
-host-suffix, leonardo.ai,PROXY
-host-suffix, civitai.com,PROXY
-
 # ┌──────────────────────────────────────────────────────┐
 # │  PHẦN 7: BỔ SUNG AD DOMAINS CÒN THIẾU              │
 # │  Nguồn: GMOogway + fmz200/wool_scripts               │
@@ -731,135 +661,39 @@ host-suffix, samsungads.com, reject-drop
 # └──────────────────────────────────────────────────────┘
 
 # --- 9.1 PlayStation Network ---
-host-suffix, playstation.com,PROXY
-host-suffix, playstation.net,PROXY
-host-suffix, sonyentertainmentnetwork.com,PROXY
-
 # --- 9.2 Xbox / Microsoft Gaming ---
-host-suffix, xbox.com,PROXY
-host-suffix, xboxlive.com,PROXY
-
 # --- 9.3 Steam ---
-host-suffix, steampowered.com,PROXY
-host-suffix, steamcommunity.com,PROXY
-host-suffix, steamstatic.com,PROXY
-
 # --- 9.4 Nintendo ---
-host-suffix, nintendo.com,PROXY
-host-suffix, nintendo.net,PROXY
-
 # --- 9.5 Epic Games ---
-host-suffix, epicgames.com,PROXY
-host-suffix, unrealengine.com,PROXY
-
 # --- 9.6 Riot Games (LOL, Valorant, TFT) ---
-host-suffix, riotgames.com,PROXY
-host-suffix, leagueoflegends.com,PROXY
-host-suffix, riotcdn.net,PROXY
-
 # --- 9.7 EA / Blizzard / Ubisoft ---
-host-suffix, ea.com,PROXY
-host-suffix, origin.com,PROXY
-host-suffix, blizzard.com,PROXY
-host-suffix, battle.net,PROXY
-host-suffix, ubisoft.com,PROXY
-host-suffix, ubi.com,PROXY
-
 # ┌──────────────────────────────────────────────────────┐
 # │  PHẦN 10: STREAMING SERVICES (PROXY - Geo-unlock)    │
 # └──────────────────────────────────────────────────────┘
 
 # --- 10.1 Netflix ---
-host-suffix, netflix.com,PROXY
-host-suffix, netflix.net,PROXY
-host-suffix, nflximg.net,PROXY
-host-suffix, nflximg.com,PROXY
-host-suffix, nflxvideo.net,PROXY
-host-suffix, nflxso.net,PROXY
-host-suffix, nflxext.com,PROXY
-
 # --- 10.2 Disney+ ---
-host-suffix, disneyplus.com,PROXY
-host-suffix, disney-plus.net,PROXY
-host-suffix, dssott.com,PROXY
-host-suffix, bamgrid.com,PROXY
-host-suffix, disney-portal.my.onetrust.com,PROXY
-
 # --- 10.3 Amazon Prime Video ---
-host-suffix, primevideo.com,PROXY
-host-suffix, amazonvideo.com,PROXY
-host-suffix, aiv-cdn.net,PROXY
-
 # --- 10.4 HBO / Max ---
-host-suffix, hbomax.com,PROXY
-host-suffix, max.com,PROXY
-host-suffix, hbo.com,PROXY
-
 # --- 10.5 Other Streaming ---
-host-suffix, hulu.com,PROXY
-host-suffix, hulustream.com,PROXY
-host-suffix, tv.apple.com,PROXY
-host-suffix, crunchyroll.com,PROXY
-host-suffix, vrv.co,PROXY
-host-suffix, dazn.com,PROXY
-host-suffix, bilibili.tv,PROXY
-
 # ┌──────────────────────────────────────────────────────┐
 # │  PHẦN 11: SOCIAL MEDIA ROUTING (PROXY)               │
 # └──────────────────────────────────────────────────────┘
 
 # --- 11.1 Telegram ---
-host-suffix, telegram.org,PROXY
-host-suffix, t.me,PROXY
-host-suffix, telegra.ph,PROXY
-host-suffix, telegram.me,PROXY
 IP-CIDR,91.108.0.0/16,PROXY,no-resolve
 IP-CIDR,149.154.160.0/20,PROXY,no-resolve
 
 # --- 11.2 Discord ---
-host-suffix, discord.com,PROXY
-host-suffix, discord.gg,PROXY
-host-suffix, discordapp.com,PROXY
-host-suffix, discordapp.net,PROXY
-host-suffix, discord.media,PROXY
-
 # --- 11.3 Reddit ---
-host-suffix, reddit.com,PROXY
-host-suffix, redd.it,PROXY
-host-suffix, redditmedia.com,PROXY
-host-suffix, redditstatic.com,PROXY
-
 # --- 11.4 Threads / WhatsApp Web ---
-host-suffix, threads.net,PROXY
-host-suffix, web.whatsapp.com,PROXY
-
 # ┌──────────────────────────────────────────────────────┐
 # │  PHẦN 12: DEVELOPER TOOLS (PROXY)                    │
 # └──────────────────────────────────────────────────────┘
 
 # --- 12.1 GitHub / GitLab ---
-host-suffix, github.com,PROXY
-host-suffix, github.io,PROXY
-host-suffix, githubusercontent.com,PROXY
-host-suffix, githubassets.com,PROXY
-host-suffix, gitlab.com,PROXY
-host-suffix, gitlab.io,PROXY
-
 # --- 12.2 Package Registries ---
-host-suffix, docker.io,PROXY
-host-suffix, docker.com,PROXY
-host-suffix, npmjs.org,PROXY
-host-suffix, npmjs.com,PROXY
-host-suffix, yarnpkg.com,PROXY
-host-suffix, pypi.org,PROXY
-host-suffix, registry.npmmirror.com,PROXY
-
 # --- 12.3 Developer Communities ---
-host-suffix, stackoverflow.com,PROXY
-host-suffix, stackexchange.com,PROXY
-host-suffix, medium.com,PROXY
-host-suffix, dev.to,PROXY
-
 # ┌──────────────────────────────────────────────────────┐
 # │  PHẦN 13: TỐI ƯU KẾT NỐI (DIRECT - BỎ QUA VPN)       │
 # └──────────────────────────────────────────────────────┘
@@ -972,23 +806,10 @@ host-suffix, iadsdk.apple.com, reject-drop
 # │  Nguồn: tatarinovms/ShadowRocketSimpleConfig          │
 # └──────────────────────────────────────────────────────┘
 # --- 9.1 PlayStation Network ---
-host-suffix, playstation.com, PROXY
-host-suffix, playstation.net, PROXY
-host-suffix, sonyentertainmentnetwork.com, PROXY
 # --- 9.2 Xbox / Microsoft Gaming ---
-host-suffix, xbox.com, PROXY
-host-suffix, xboxlive.com, PROXY
 # --- 9.3 Steam ---
-host-suffix, steampowered.com, PROXY
-host-suffix, steamcommunity.com, PROXY
-host-suffix, steamstatic.com, PROXY
 # --- 9.4 Nintendo ---
-host-suffix, nintendo.com, PROXY
-host-suffix, nintendo.net, PROXY
 # --- 9.5 Epic Games ---
-host-suffix, epicgames.com, PROXY
-host-suffix, unrealengine.com, PROXY
-
 # ┌──────────────────────────────────────────────────────┐
 # │  PHẦN 10: TỐI ƯU KẾT NỐI (DIRECT - BỎ QUA VPN)       │
 # └──────────────────────────────────────────────────────┘
@@ -1029,7 +850,7 @@ geoip, vn, direct
 # 🎵 Spotify Premium (app2smile)
 ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(artistview\/v1\/artist|album-entity-view\/v2\/album)\/ url script-request-header https://raw.githubusercontent.com/app2smile/rules/df6366a7024e0b3f0aa3510c5b791eea6f3cba89/js/spotify-json.js
 ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)$ url script-response-body https://raw.githubusercontent.com/app2smile/rules/df6366a7024e0b3f0aa3510c5b791eea6f3cba89/js/spotify-proto.js
-^https?:\/\/(api\.spotify\.com\/v1\/me|.*spclient.*\.spotify\.com(:443)?\/(identity\/v3\/me|device-capabilities\/v1\/capabilities|user-attributes\/v\d+\/attributes|bootstrap\/v1\/bootstrap|melody\/v1\/check_license)) url script-response-body https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Module/js/spotify.js?v=2.9.5
+^https?:\/\/(api\.spotify\.com\/v1\/me|.*spclient.*\.spotify\.com(:443)?\/(identity\/v3\/me|device-capabilities\/v1\/capabilities|user-attributes\/v\d+\/attributes|melody\/v1\/check_license)) url script-response-body https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Module/js/spotify.js?v=3.2.6
 
 # === SPOTIFY PREMIUM CACHE-BUST (xoá request validator để server trả 200, không 304) ===
 ^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(user-customization-service\/v1\/customize|bootstrap\/v1\/bootstrap) url request-header (\r\n)If-None-Match:.+(\r\n) request-header $1

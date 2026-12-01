@@ -72,3 +72,11 @@ DOMAIN,firebasestorage.googleapis.com
 DOMAIN-SUFFIX,firebaseio.com
 DOMAIN-SUFFIX,locketcamera.com
 DOMAIN,appleid.apple.com
+
+# --- GitHub / GitLab DIRECT (Đảm bảo tải Script & Rule-Set 100% không bị treo) ---
+DOMAIN-SUFFIX,github.com
+DOMAIN-SUFFIX,github.io
+DOMAIN-SUFFIX,githubusercontent.com
+DOMAIN-SUFFIX,githubassets.com
+DOMAIN-SUFFIX,gitlab.com
+DOMAIN-SUFFIX,gitlab.io

@@ -49,21 +49,6 @@ rules:
   # AND,((DOMAIN,firebaseremoteconfig.googleapis.com), (PROTOCOL,UDP)),REJECT
   # === BLOCK WEBRTC LEAK (Specific servers) ===
   # Note: Generic KEYWORD stun/turn removed — breaks VoIP (FaceTime, WhatsApp, Zoom)
-  - domain_suffix:
-      match: "stun.l.google.com"
-      policy: REJECT
-  - domain_suffix:
-      match: "stun1.l.google.com"
-      policy: REJECT
-  - domain_suffix:
-      match: "stun2.l.google.com"
-      policy: REJECT
-  - domain_suffix:
-      match: "stun3.l.google.com"
-      policy: REJECT
-  - domain_suffix:
-      match: "stun4.l.google.com"
-      policy: REJECT
   # === BLOCK SPOTIFY ADS & TRACKERS 100% ===
   # Note: audio-ak and heads-ak must be DIRECT to stream audio smoothly
   - domain_suffix:
@@ -1400,189 +1385,12 @@ rules:
   # â”‚  Nguá»“n: tatarinovms/ShadowRocketSimpleConfig         â”‚
   # â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
   # --- 6.1 OpenAI / ChatGPT ---
-  - domain_suffix:
-      match: "openai.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "chatgpt.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "oaistatic.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "oaiusercontent.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "chat.openai.com.cdn.cloudflare.net"
-      policy: PROXY
-  - domain_keyword:
-      match: "openai"
-      policy: PROXY
   # --- 6.2 Anthropic / Claude ---
-  - domain_suffix:
-      match: "claude.ai"
-      policy: PROXY
-  - domain_suffix:
-      match: "anthropic.com"
-      policy: PROXY
   # --- 6.3 Google AI ---
-  - domain_suffix:
-      match: "gemini.google.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "bard.google.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "makersuite.google.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "generativelanguage.googleapis.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "aistudio.google.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "deepmind.google"
-      policy: PROXY
   # --- 6.4 Microsoft Copilot ---
-  - domain_suffix:
-      match: "copilot.microsoft.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "sydney.bing.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "edgeservices.bing.com"
-      policy: PROXY
   # --- 6.5 Other AI Services ---
-  - domain_suffix:
-      match: "midjourney.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "stability.ai"
-      policy: PROXY
-  - domain_suffix:
-      match: "perplexity.ai"
-      policy: PROXY
-  - domain_suffix:
-      match: "huggingface.co"
-      policy: PROXY
-  - domain_suffix:
-      match: "poe.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "character.ai"
-      policy: PROXY
-  - domain_suffix:
-      match: "replicate.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "runway.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "suno.ai"
-      policy: PROXY
-  - domain_suffix:
-      match: "udio.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "cursor.sh"
-      policy: PROXY
-  - domain_suffix:
-      match: "v0.dev"
-      policy: PROXY
   # --- 6.6 New AI Services (2025-2026) ---
-  - domain_suffix:
-      match: "x.ai"
-      policy: PROXY
-  - domain_suffix:
-      match: "deepseek.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "mistral.ai"
-      policy: PROXY
-  - domain_suffix:
-      match: "cohere.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "together.ai"
-      policy: PROXY
-  - domain_suffix:
-      match: "groq.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "bolt.new"
-      policy: PROXY
-  - domain_suffix:
-      match: "replit.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "windsurf.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "codeium.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "lovable.dev"
-      policy: PROXY
-  - domain_suffix:
-      match: "labs.google"
-      policy: PROXY
-  - domain_suffix:
-      match: "notebooklm.google"
-      policy: PROXY
-  - domain_suffix:
-      match: "notebooklm.google.com"
-      policy: PROXY
   # --- 6.7 AI Services (2026) [SYNC] ---
-  - domain_suffix:
-      match: "grok.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "qwen.ai"
-      policy: PROXY
-  - domain_suffix:
-      match: "kimi.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "moonshot.cn"
-      policy: PROXY
-  - domain_suffix:
-      match: "genspark.ai"
-      policy: PROXY
-  - domain_suffix:
-      match: "manus.im"
-      policy: PROXY
-  - domain_suffix:
-      match: "abacus.ai"
-      policy: PROXY
-  - domain_suffix:
-      match: "fireworks.ai"
-      policy: PROXY
-  - domain_suffix:
-      match: "openrouter.ai"
-      policy: PROXY
-  - domain_suffix:
-      match: "elevenlabs.io"
-      policy: PROXY
-  - domain_suffix:
-      match: "heygen.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "pika.art"
-      policy: PROXY
-  - domain_suffix:
-      match: "krea.ai"
-      policy: PROXY
-  - domain_suffix:
-      match: "ideogram.ai"
-      policy: PROXY
-  - domain_suffix:
-      match: "leonardo.ai"
-      policy: PROXY
-  - domain_suffix:
-      match: "civitai.com"
-      policy: PROXY
   # â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
   # â”‚  PHáº¦N 7: Bá»” SUNG AD DOMAINS CÃ’N THIáº¾U              â”‚
   # â”‚  Nguá»“n: GMOogway + fmz200/wool_scripts               â”‚
@@ -1762,275 +1570,35 @@ rules:
   # â”‚  Nguá»“n: tatarinovms/ShadowRocketSimpleConfig          â”‚
   # â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
   # --- 9.1 PlayStation Network ---
-  - domain_suffix:
-      match: "playstation.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "playstation.net"
-      policy: PROXY
-  - domain_suffix:
-      match: "sonyentertainmentnetwork.com"
-      policy: PROXY
   # --- 9.2 Xbox / Microsoft Gaming ---
-  - domain_suffix:
-      match: "xbox.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "xboxlive.com"
-      policy: PROXY
   # --- 9.3 Steam ---
-  - domain_suffix:
-      match: "steampowered.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "steamcommunity.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "steamstatic.com"
-      policy: PROXY
   # --- 9.4 Nintendo ---
-  - domain_suffix:
-      match: "nintendo.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "nintendo.net"
-      policy: PROXY
   # --- 9.5 Epic Games ---
-  - domain_suffix:
-      match: "epicgames.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "unrealengine.com"
-      policy: PROXY
   # --- 9.6 Riot Games (LOL, Valorant, TFT) ---
-  - domain_suffix:
-      match: "riotgames.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "leagueoflegends.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "riotcdn.net"
-      policy: PROXY
   # --- 9.7 EA / Blizzard / Ubisoft ---
-  - domain_suffix:
-      match: "ea.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "origin.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "blizzard.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "battle.net"
-      policy: PROXY
-  - domain_suffix:
-      match: "ubisoft.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "ubi.com"
-      policy: PROXY
   # â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
   # â”‚  PHáº¦N 10: STREAMING SERVICES (PROXY - Geo-unlock)    â”‚
   # â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
   # --- 10.1 Netflix ---
-  - domain_suffix:
-      match: "netflix.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "netflix.net"
-      policy: PROXY
-  - domain_suffix:
-      match: "nflximg.net"
-      policy: PROXY
-  - domain_suffix:
-      match: "nflximg.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "nflxvideo.net"
-      policy: PROXY
-  - domain_suffix:
-      match: "nflxso.net"
-      policy: PROXY
-  - domain_suffix:
-      match: "nflxext.com"
-      policy: PROXY
   # --- 10.2 Disney+ ---
-  - domain_suffix:
-      match: "disneyplus.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "disney-plus.net"
-      policy: PROXY
-  - domain_suffix:
-      match: "dssott.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "bamgrid.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "disney-portal.my.onetrust.com"
-      policy: PROXY
   # --- 10.3 Amazon Prime Video ---
-  - domain_suffix:
-      match: "primevideo.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "amazonvideo.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "aiv-cdn.net"
-      policy: PROXY
   # --- 10.4 HBO / Max ---
-  - domain_suffix:
-      match: "hbomax.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "max.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "hbo.com"
-      policy: PROXY
   # --- 10.5 Other Streaming ---
-  - domain_suffix:
-      match: "hulu.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "hulustream.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "tv.apple.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "crunchyroll.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "vrv.co"
-      policy: PROXY
-  - domain_suffix:
-      match: "dazn.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "bilibili.tv"
-      policy: PROXY
   # â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
   # â”‚  PHáº¦N 11: SOCIAL MEDIA ROUTING (PROXY)               â”‚
   # â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
   # --- 11.1 Telegram ---
-  - domain_suffix:
-      match: "telegram.org"
-      policy: PROXY
-  - domain_suffix:
-      match: "t.me"
-      policy: PROXY
-  - domain_suffix:
-      match: "telegra.ph"
-      policy: PROXY
-  - domain_suffix:
-      match: "telegram.me"
-      policy: PROXY
-  - ip_cidr:
-      match: "91.108.0.0/16"
-      policy: PROXY
       no_resolve: true
-  - ip_cidr:
-      match: "149.154.160.0/20"
-      policy: PROXY
       no_resolve: true
   # --- 11.2 Discord ---
-  - domain_suffix:
-      match: "discord.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "discord.gg"
-      policy: PROXY
-  - domain_suffix:
-      match: "discordapp.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "discordapp.net"
-      policy: PROXY
-  - domain_suffix:
-      match: "discord.media"
-      policy: PROXY
   # --- 11.3 Reddit ---
-  - domain_suffix:
-      match: "reddit.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "redd.it"
-      policy: PROXY
-  - domain_suffix:
-      match: "redditmedia.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "redditstatic.com"
-      policy: PROXY
   # --- 11.4 Threads / WhatsApp Web ---
-  - domain_suffix:
-      match: "threads.net"
-      policy: PROXY
-  - domain_suffix:
-      match: "web.whatsapp.com"
-      policy: PROXY
   # â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
   # â”‚  PHáº¦N 12: DEVELOPER TOOLS (PROXY)                    â”‚
   # â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
   # --- 12.1 GitHub / GitLab ---
-  - domain_suffix:
-      match: "github.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "github.io"
-      policy: PROXY
-  - domain_suffix:
-      match: "githubusercontent.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "githubassets.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "gitlab.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "gitlab.io"
-      policy: PROXY
   # --- 12.2 Package Registries ---
-  - domain_suffix:
-      match: "docker.io"
-      policy: PROXY
-  - domain_suffix:
-      match: "docker.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "npmjs.org"
-      policy: PROXY
-  - domain_suffix:
-      match: "npmjs.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "yarnpkg.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "pypi.org"
-      policy: PROXY
-  - domain_suffix:
-      match: "registry.npmmirror.com"
-      policy: PROXY
   # --- 12.3 Developer Communities ---
-  - domain_suffix:
-      match: "stackoverflow.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "stackexchange.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "medium.com"
-      policy: PROXY
-  - domain_suffix:
-      match: "dev.to"
-      policy: PROXY
   # â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
   # â”‚  PHáº¦N 13: Tá»I Æ¯U Káº¾T Ná»I (DIRECT - Bá»Ž QUA VPN)       â”‚
   # â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
@@ -2301,14 +1869,6 @@ scriptings:
       timeout: 120
 
   # 📺 YouTube Premium - K4Z3X0R
-  - http_request:
-      name: "YouTube Request"
-      match: "^https://youtubei\\.googleapis\\.com/youtubei/v1/(browse|next|player|reel/reel_watch_sequence|get_watch)"
-      script_url: "https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Module/js/youtube.response.js"
-      body_required: true
-      binary_body: true
-      max_size: 5242880
-      timeout: 30
   - http_response:
       name: "YouTube Response"
       match: "^https://youtubei\\.googleapis\\.com/youtubei/v1/(browse|next|player|search|reel/reel_watch_sequence|guide|account/get_setting|get_watch)"
@@ -2339,8 +1899,8 @@ scriptings:
       timeout: 30
   - http_response:
       name: "Spotify Premium JSON"
-      match: "^https?://(api\\.spotify\\.com/v1/me|.*spclient.*\\.spotify\\.com(:443)?/(identity/v3/me|device-capabilities/v1/capabilities|user-attributes/v\\d+/attributes|bootstrap/v1/bootstrap|melody/v1/check_license))"
-      script_url: "https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Module/js/spotify.js?v=2.9.5"
+      match: "^https?://(api\\.spotify\\.com/v1/me|.*spclient.*\\.spotify\\.com(:443)?/(identity/v3/me|device-capabilities/v1/capabilities|user-attributes/v\\d+/attributes|melody/v1/check_license))"
+      script_url: "https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Module/js/spotify.js?v=3.2.6"
       body_required: true
       timeout: 30
 
@@ -2926,6 +2486,7 @@ mitm:
     - "mobile-api.adguard.org"
     - "*.grammarly.com"
     - "sub.store"
+    - "-redirector*.googlevideo.com"
     - "*.googlevideo.com"
     - "youtubei.googleapis.com"
     - "www.youtube.com"

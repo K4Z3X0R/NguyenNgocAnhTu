@@ -865,11 +865,11 @@ console.log('== Standalone Scripts Comprehensive Functional Suite ==');
   check('Mondly: preserves user & 2099 purchased_products', b.user && b.user.name === 'AnhTu' && Array.isArray(b.purchased_products) && b.purchased_products[0].expiration_date === 4102444800, out ? out.body : 'null');
 }
 
-// 75. iTranslate Pro (HTTP-REQUEST via revenuecat_multi.js)
+// 75. iTranslate Pro (HTTP-REQUEST synthetic response via revenuecat_multi.js)
 {
   const out = runScript('revenuecat_multi.js', { url: 'https://ssl-api.itranslateapp.com/accounts/v4/subscriptions/verify/ios' }, null);
-  const b = JSON.parse(out.body);
-  check('iTranslate: 2099 license injected', Array.isArray(b.licenses) && b.licenses[0].expires_date_ms === 4102444800000, out ? out.body : 'null');
+  const b = JSON.parse(out && out.response ? out.response.body : (out ? out.body : '{}'));
+  check('iTranslate: 2099 license injected', out && out.response && out.response.status === 200 && Array.isArray(b.licenses) && b.licenses[0].expires_date_ms === 4102444800000, out ? JSON.stringify(out) : 'null');
 }
 
 // 76. PDF Expert & Documents (via revenuecat_multi.js)

@@ -119,7 +119,6 @@ DOMAIN-SUFFIX,livekit.cloud
 DOMAIN,api.statsig.com
 DOMAIN,api-iam.intercom.io
 DOMAIN,chat.openai.com.cdn.cloudflare.net
-DOMAIN,o33249.ingest.sentry.io
 DOMAIN,openai-api.arkoselabs.com
 DOMAIN,openaiapi-site.azureedge.net
 DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
@@ -138,7 +137,6 @@ DOMAIN-SUFFIX,claudeusercontent.com
 DOMAIN-SUFFIX,claudemcpclient.com
 DOMAIN-KEYWORD,claude
 DOMAIN-KEYWORD,anthropic
-DOMAIN,http-intake.logs.us5.datadoghq.com
 
 # --- Microsoft Copilot & Perplexity Additions (11-2026) ---
 DOMAIN-SUFFIX,githubcopilot.com

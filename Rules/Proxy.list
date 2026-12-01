@@ -93,13 +93,6 @@ DOMAIN-SUFFIX,redditstatic.com
 DOMAIN-SUFFIX,threads.net
 DOMAIN-SUFFIX,web.whatsapp.com
 
-# --- 12.1 GitHub / GitLab ---
-DOMAIN-SUFFIX,github.com
-DOMAIN-SUFFIX,github.io
-DOMAIN-SUFFIX,githubusercontent.com
-DOMAIN-SUFFIX,githubassets.com
-DOMAIN-SUFFIX,gitlab.com
-DOMAIN-SUFFIX,gitlab.io
 
 # --- 12.2 Package Registries ---
 DOMAIN-SUFFIX,docker.io

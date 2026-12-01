@@ -540,18 +540,26 @@ const MGMT_URL   = "https://apps.apple.com/account/subscriptions";
 // HTTP-REQUEST mode: Xóa ETag & cache validation headers để RevenueCat luôn trả về 200 OK đầy đủ body
 if (typeof $response === "undefined" || $response === null) {
   var reqUrlEarly = ($request && $request.url) || "";
+  function syntheticOk(bodyStr) {
+    var hdrs = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store, no-cache, must-revalidate" };
+    if (typeof $task !== "undefined") {
+      $done({ status: "HTTP/1.1 200 OK", headers: hdrs, body: bodyStr });
+    } else {
+      $done({ response: { status: 200, headers: hdrs, body: bodyStr } });
+    }
+  }
   if (reqUrlEarly.indexOf("ssl-api.itranslateapp.com") !== -1) {
     var itBody = JSON.stringify({
       licenses: [
         { bundle_id: "com.outerspaceapps.itranslate", expires_date_ms: 4102444800000, is_trial_period: false, original_transaction_id: "160000714859958", product_id: "com.itranslate.pro.yearly", transaction_id: "160000714859958" }
       ]
     });
-    $done({ body: itBody });
+    syntheticOk(itBody);
     return;
   }
   if (reqUrlEarly.indexOf("license.pdfexpert.com") !== -1) {
     var peBundle = reqUrlEarly.indexOf("/documents/") !== -1 ? "com.readdle.ReaddleDocsIPad" : "com.readdle.PDFExpert5";
-    $done({ body: JSON.stringify({ bundleId: peBundle, chargingPlatform: "iOS AppStore", receiptStatus: "ok", subscriptionState: "active", subscriptionExpirationDate: "23:59 31/12/2099", isPDFExpert6User: true }) });
+    syntheticOk(JSON.stringify({ bundleId: peBundle, chargingPlatform: "iOS AppStore", receiptStatus: "ok", subscriptionState: "active", subscriptionExpirationDate: "23:59 31/12/2099", isPDFExpert6User: true }));
     return;
   }
   if (reqUrlEarly.indexOf("restore-access.indream.app/restoreAccess") !== -1) {
