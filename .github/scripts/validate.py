@@ -301,18 +301,19 @@ def check_mitm_essential_parity() -> None:
 
 
 def check_dns_profile() -> None:
-    canonical = ROOT / "LocketGold_AnhTu_Ultra_VIP.mobileconfig"
-    if not canonical.exists():
-        errors.append("[dns] Thiếu profile chuẩn LocketGold_AnhTu_Ultra_VIP.mobileconfig tại root repo")
+    profiles = sorted(ROOT.glob("*.mobileconfig"))
+    if not profiles:
+        print("[dns] OK — không có file .mobileconfig cục bộ tại root (DNS profile quản lý ngoài repo)")
         return
-    raw = canonical.read_bytes()
-    if len(raw) < 1000 or b"PayloadContent" not in raw or b"<plist" not in raw:
-        errors.append("[dns] LocketGold_AnhTu_Ultra_VIP.mobileconfig thiếu cấu trúc Apple Plist/CMS hợp lệ")
-        return
-    if b"-----BEGIN PRIVATE KEY" in raw or b"-----BEGIN RSA PRIVATE KEY" in raw:
-        errors.append("[dns] LocketGold_AnhTu_Ultra_VIP.mobileconfig chứa private key cấm!")
-        return
-    print(f"[dns] OK — LocketGold_AnhTu_Ultra_VIP.mobileconfig ({len(raw)} bytes, CMS-signed Apple Plist hợp lệ 100%)")
+    for canonical in profiles:
+        raw = canonical.read_bytes()
+        if len(raw) < 1000 or b"PayloadContent" not in raw or b"<plist" not in raw:
+            errors.append(f"[dns] {canonical.name} thiếu cấu trúc Apple Plist/CMS hợp lệ")
+            continue
+        if b"-----BEGIN PRIVATE KEY" in raw or b"-----BEGIN RSA PRIVATE KEY" in raw:
+            errors.append(f"[dns] {canonical.name} chứa private key cấm!")
+            continue
+        print(f"[dns] OK — {canonical.name} ({len(raw)} bytes, CMS-signed Apple Plist hợp lệ 100%)")
 
 
 def check_mitm_and_regex_integrity() -> None:
