@@ -14,33 +14,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Cleanup older Anh Tu v3.* releases
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          CURRENT_TAG="${{ github.ref_name }}"
-          for tag in $(gh release list --limit 50 --json tagName --jq '.[].tagName'); do
-            if [[ "$tag" == v3.* && "$tag" != "$CURRENT_TAG" && "$tag" != "v3.0.4" ]]; then
-              echo "Deleting old release: $tag"
-              gh release delete "$tag" --yes --cleanup-tag || true
-            fi
-          done
-
-      - name: Create or Update GitHub Release
+      - name: Create GitHub Release with Module Assets
         uses: softprops/action-gh-release@v2
         with:
-          name: "👑 Anh Tú • Shadowrocket Apex & DNS Bundle (${{ github.ref_name }})"
+          name: "👑 Anh Tú • Shadowrocket Apex Bundle (${{ github.ref_name }})"
           body: |
-            ## 👑 Nguyễn Ngọc Anh Tú • Shadowrocket Apex & DNS Profile (${{ github.ref_name }})
+            ## 👑 Nguyễn Ngọc Anh Tú • Shadowrocket Apex Suite (${{ github.ref_name }})
             Tác giả: **Nguyễn Ngọc Anh Tú** (@z3rokaze / K4Z3X0R)
 
             ### ✨ Tài Nguyên Phát Hành Chính Thức:
-            - ⚡ **`LocketGold_AnhTu_Ultra_VIP.mobileconfig`**: Hồ sơ Apple DNS DoH chuẩn ký CMS (Verified Signed Profile).
-            - 🚀 **`NguyenNgocAnhTu_Premium.module` & `NguyenNgocAnhTu_Shadowrocket.module`**: Bộ cấu hình Shadowrocket chuẩn mực, không DNS Hijack, tích hợp hostsVN Threat/Adblock (Nov 2026) & tối ưu Banking/Gaming VN.
+            - 🚀 **`NguyenNgocAnhTu_Premium.module` & `NguyenNgocAnhTu_Shadowrocket.module`**: Bộ cấu hình Shadowrocket chuẩn mực, không DNS Hijack, tích hợp hostsVN Threat/Adblock & tối ưu Banking/Gaming VN.
+            - 🌐 **Web Portal**: [nguyenngocanhtu.duckdns.org](https://nguyenngocanhtu.duckdns.org/)
             - 💬 **Hỗ Trợ & Liên Hệ**: [Facebook](https://www.facebook.com/NguyenNgocAnhTu.VN) • [Zalo](https://zalo.me/0332413262).
           files: |
-            LocketGold_AnhTu_Ultra_VIP.mobileconfig
             Module/NguyenNgocAnhTu_Premium.module
             Module/NguyenNgocAnhTu_Shadowrocket.module
